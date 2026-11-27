@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useLocale } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
+import { reportWhatsAppConversion } from '@/lib/gtag';
 
 const ContactSection: React.FC = () => {
   const router = useRouter();
@@ -132,6 +133,9 @@ const ContactSection: React.FC = () => {
                 <motion.a
                   key={idx}
                   href={method.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => reportWhatsAppConversion()}
                   className={`${method.cardBg} block p-5 rounded-[25px] shadow-lg relative group overflow-hidden transition-all hover:-translate-y-1`}
                 >
                   <div className="flex items-center gap-4 relative z-10">

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, ChevronUp, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { useLocale } from "next-intl";
+import { reportWhatsAppConversion } from "@/lib/gtag";
 
 const StickySidebar: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -74,7 +75,12 @@ const StickySidebar: React.FC = () => {
         </Link>
 
         {/* CHAT NOW BUTTON */}
-        <Link href="https://wa.me/85246144561" target="_blank" className="group flex flex-col items-center gap-1 lg:gap-2">
+        <Link 
+          href="https://wa.me/85246144561" 
+          target="_blank" 
+          onClick={() => reportWhatsAppConversion()}
+          className="group flex flex-col items-center gap-1 lg:gap-2"
+        >
           <motion.div 
             whileHover={{ scale: 1.15, rotate: -12 }}
             whileTap={{ scale: 0.9 }}

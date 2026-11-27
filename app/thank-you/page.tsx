@@ -3,6 +3,7 @@
 import React from "react";
 import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { reportWhatsAppConversion } from "@/lib/gtag";
 import { motion } from "framer-motion";
 import {
   CheckCircle2,
@@ -240,6 +241,7 @@ export default function ThankYouPage() {
                   href={c.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => reportWhatsAppConversion()}
                   className="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-[1000] text-xs uppercase tracking-widest py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/10 transition-all active:scale-95"
                 >
                   <MessageCircle size={16} />

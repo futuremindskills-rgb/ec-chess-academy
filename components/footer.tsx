@@ -3,6 +3,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { reportWhatsAppConversion } from "@/lib/gtag";
 import { 
   Phone, 
   Mail, 
@@ -195,7 +196,12 @@ export default function Footer() {
                     <MapPin size={14} />
                     <span>{t("kowloonCity")}</span>
                   </div>
-                  <Link href="https://form.wa.link/ecchess" target="_blank" className="text-[9px] font-black bg-orange-500 text-white px-2 py-0.5 rounded hover:bg-orange-600 transition-colors">
+                  <Link 
+                    href="https://form.wa.link/ecchess" 
+                    target="_blank" 
+                    onClick={() => reportWhatsAppConversion()}
+                    className="text-[9px] font-black bg-orange-500 text-white px-2 py-0.5 rounded hover:bg-orange-600 transition-colors"
+                  >
                     {t("enquireNow")}
                   </Link>
                 </div>
@@ -220,7 +226,12 @@ export default function Footer() {
                     <MapPin size={14} />
                     <span>{t("yuenLong")}</span>
                   </div>
-                  <Link href="https://form.wa.link/ecchessylc" target="_blank" className="text-[9px] font-black bg-indigo-500 text-white px-2 py-0.5 rounded hover:bg-indigo-600 transition-colors">
+                  <Link 
+                    href="https://form.wa.link/ecchessylc" 
+                    target="_blank" 
+                    onClick={() => reportWhatsAppConversion()}
+                    className="text-[9px] font-black bg-indigo-500 text-white px-2 py-0.5 rounded hover:bg-indigo-600 transition-colors"
+                  >
                     {t("enquireNow")}
                   </Link>
                 </div>

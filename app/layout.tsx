@@ -52,6 +52,28 @@ export default function RootLayout({
           }}
         />
 
+        {/* Event snippet for WhatsApp Button Click conversion page */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `function gtag_report_conversion(url) {
+  var callback = function () {
+    if (typeof(url) != 'undefined') {
+      window.location = url;
+    }
+  };
+  if (typeof gtag === 'function') {
+    gtag('event', 'conversion', {
+        'send_to': 'AW-11267158852/zaDOCJektJUcEMTmzPwp',
+        'event_callback': callback
+    });
+  } else if (typeof(url) != 'undefined') {
+    window.location = url;
+  }
+  return false;
+}`,
+          }}
+        />
+
         {/* Google Analytics */}
         {SEO_CONFIG.analytics.googleAnalyticsId && (
           <>
