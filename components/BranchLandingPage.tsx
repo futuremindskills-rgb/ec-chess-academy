@@ -328,11 +328,11 @@ export default function BranchLandingPage({
   ];
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-[#1e1b4b] font-sans pb-24 md:pb-0">
+    <div className="min-h-screen bg-[#F5F7FA] text-[#1e1b4b] font-sans pb-24 md:pb-0 overflow-x-hidden">
       {/* 3.1 COMPACT HEADER */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
             <Image
               src="/icon.png"
               alt={
@@ -342,24 +342,24 @@ export default function BranchLandingPage({
               }
               width={40}
               height={40}
-              className="w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0"
+              className="w-8 h-8 sm:w-10 sm:h-10 object-contain shrink-0"
               priority
             />
             <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2 min-w-0">
               <span className="font-[1000] text-xs sm:text-base text-[#1e1b4b] tracking-tight truncate uppercase">
                 EC <span className="text-orange-500">CHESS</span>
               </span>
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#1e1b4b] text-[#D6AD55] text-[10px] sm:text-[11px] font-bold w-fit">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#1e1b4b] text-[#D6AD55] text-[10px] sm:text-[11px] font-bold w-fit">
                 {t(config.branchTag)}
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={toggleLanguage}
-              className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#1e1b4b] font-bold text-xs transition-colors focus:outline-none focus:ring-2 focus:ring-[#2878D0]"
+              className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#1e1b4b] font-bold text-[11px] sm:text-xs transition-colors focus:outline-none focus:ring-2 focus:ring-[#2878D0]"
               aria-label={isZh ? "Switch to English" : "切換至繁體中文"}
             >
               <Globe className="w-3.5 h-3.5 text-[#1e1b4b]" />
@@ -368,7 +368,7 @@ export default function BranchLandingPage({
 
             <a
               href={telUrl}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#1e1b4b] hover:bg-indigo-900 text-white font-bold text-xs sm:text-sm shrink-0 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#2878D0]"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#1e1b4b] hover:bg-indigo-900 text-white font-bold text-[11px] sm:text-sm shrink-0 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#2878D0]"
               aria-label={
                 isZh
                   ? `致電${t(config.branchName)} ${config.phoneDisplay}`
@@ -384,7 +384,7 @@ export default function BranchLandingPage({
 
       <main>
         {/* 3.2 HERO SECTION – MATCHING MAIN HERO BG (#1e1b4b) & SCALLOPED WAVES */}
-        <section className="relative w-full bg-[#1e1b4b] text-white overflow-hidden pt-10 pb-20 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28">
+        <section className="relative w-full bg-[#1e1b4b] text-white overflow-hidden pt-6 pb-16 sm:pt-12 sm:pb-24 lg:pt-16 lg:pb-28">
           {/* Scalloped Wave Divider at Bottom */}
           <ScallopedWave flip fill="#ffffff" />
 
@@ -395,8 +395,8 @@ export default function BranchLandingPage({
           </div>
 
           <div className="relative z-30 max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7 order-2 lg:order-1 space-y-4 sm:space-y-5 text-center lg:text-left">
                 <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-xs font-bold tracking-wider uppercase text-white">
                   <Crown className="w-3.5 h-3.5 text-orange-400" />
                   <span>
@@ -449,9 +449,9 @@ export default function BranchLandingPage({
                 </div>
               </div>
 
-              {/* Hero Right Column: Contact / Free Trial Form (via Resend) */}
-              <div className="lg:col-span-5 relative w-full max-w-[520px] mx-auto">
-                <div className="relative z-10 bg-white text-[#1e1b4b] rounded-[2rem] p-6 sm:p-8 border-[6px] border-white/15 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.6)]">
+              {/* Hero Right Column (Above on Mobile): Contact / Free Trial Form (via Resend) */}
+              <div className="lg:col-span-5 order-1 lg:order-2 relative w-full max-w-[520px] mx-auto">
+                <div className="relative z-10 bg-white text-[#1e1b4b] rounded-2xl sm:rounded-[2rem] p-5 sm:p-8 border-4 sm:border-[6px] border-white/15 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.6)]">
                   <div className="mb-5">
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 text-orange-600 text-[11px] font-extrabold uppercase tracking-wider mb-2">
                       <ShieldCheck className="w-3.5 h-3.5" />
