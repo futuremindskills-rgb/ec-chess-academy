@@ -20,9 +20,10 @@ import {
   Users,
   Sparkles,
   Globe,
-  Trophy,
-  Zap,
   Crown,
+  Send,
+  Loader2,
+  ShieldCheck,
 } from "lucide-react";
 import { reportWhatsAppConversion } from "@/lib/gtag";
 
@@ -135,6 +136,8 @@ export default function BranchLandingPage({
   config: BranchLandingConfig;
 }) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formError, setFormError] = useState("");
   const locale = useLocale();
   const isZh = locale === "zh";
   const router = useRouter();
@@ -154,6 +157,46 @@ export default function BranchLandingPage({
 
   const handleWhatsAppClick = () => {
     reportWhatsAppConversion();
+  };
+
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setFormError("");
+
+    const formData = new FormData(e.currentTarget);
+    const payload = {
+      parentName: formData.get("parentName"),
+      studentName: formData.get("studentName"),
+      email: formData.get("email"),
+      phone: formData.get("phone"),
+      location: config.branchName.en,
+      message: formData.get("message"),
+    };
+
+    try {
+      const response = await fetch("/api/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        router.push("/thank-you");
+      } else {
+        throw new Error("Failed to send");
+      }
+    } catch {
+      setFormError(
+        isZh
+          ? "提交失敗，請重試或直接透過 WhatsApp 聯絡我們。"
+          : "Something went wrong. Please try again or reach out via WhatsApp."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const pillars = [
@@ -406,25 +449,124 @@ export default function BranchLandingPage({
                 </div>
               </div>
 
-              {/* Hero Image Frame (Matching main hero-section.tsx rounded frame + badges) */}
-              <div className="lg:col-span-5 relative max-w-[500px] w-full mx-auto">
-                <div className="relative z-10 w-full aspect-[4/3] rounded-[2rem] md:rounded-[3rem] overflow-hidden border-[6px] md:border-[10px] border-white/15 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.6)] bg-[#0f172a]">
-                  <Image
-                    src={config.heroImage}
-                    alt={t(config.heroImageAlt)}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover"
-                  />
-                </div>
+              {/* Hero Right Column: Contact / Free Trial Form (via Resend) */}
+              <div className="lg:col-span-5 relative w-full max-w-[520px] mx-auto">
+                <div className="relative z-10 bg-white text-[#1e1b4b] rounded-[2rem] p-6 sm:p-8 border-[6px] border-white/15 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.6)]">
+                  <div className="mb-5">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 text-orange-600 text-[11px] font-extrabold uppercase tracking-wider mb-2">
+                      <ShieldCheck className="w-3.5 h-3.5" />
+                      <span>{t(config.branchTag)}</span>
+                    </div>
+                    <h2 className="text-xl sm:text-2xl font-[1000] tracking-tight text-[#1e1b4b]">
+                      {isZh
+                        ? "預約免費試堂及程度評估"
+                        : "Book a Free Trial & Assessment"}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                      {isZh
+                        ? "填寫以下資料，教練團隊將於 24 小時內聯絡確認試堂時間。"
+                        : "Fill in your details and our coaching team will contact you within 24 hours."}
+                    </p>
+                  </div>
 
-                {/* Floating Accent Badges */}
-                <div className="absolute -top-4 -right-4 z-20 bg-orange-500 p-3.5 rounded-2xl shadow-2xl border-4 border-[#1e1b4b] hidden md:flex items-center justify-center">
-                  <Trophy className="w-6 h-6 text-white" />
-                </div>
-                <div className="absolute -bottom-4 -left-4 z-20 bg-white p-3.5 rounded-2xl shadow-2xl border-4 border-[#1e1b4b] hidden md:flex items-center justify-center">
-                  <Zap className="w-6 h-6 text-indigo-600" />
+                  <form onSubmit={handleFormSubmit} className="space-y-3.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-1">
+                          {isZh ? "家長姓名 *" : "Parent Name *"}
+                        </label>
+                        <input
+                          name="parentName"
+                          type="text"
+                          required
+                          placeholder={isZh ? "請輸入家長姓名" : "Enter parent name"}
+                          className="w-full px-4 py-3 bg-[#F5F7FA] border border-slate-200 rounded-xl text-sm font-semibold text-[#1e1b4b] placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white outline-none transition-all"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-1">
+                          {isZh ? "學生姓名" : "Student Name"}
+                        </label>
+                        <input
+                          name="studentName"
+                          type="text"
+                          placeholder={isZh ? "請輸入學生姓名" : "Enter student name"}
+                          className="w-full px-4 py-3 bg-[#F5F7FA] border border-slate-200 rounded-xl text-sm font-semibold text-[#1e1b4b] placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white outline-none transition-all"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-1">
+                          {isZh ? "聯絡電話 / WhatsApp *" : "Phone / WhatsApp *"}
+                        </label>
+                        <input
+                          name="phone"
+                          type="tel"
+                          required
+                          placeholder="+852"
+                          className="w-full px-4 py-3 bg-[#F5F7FA] border border-slate-200 rounded-xl text-sm font-semibold text-[#1e1b4b] placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white outline-none transition-all"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-1">
+                          {isZh ? "電郵地址 *" : "Email Address *"}
+                        </label>
+                        <input
+                          name="email"
+                          type="email"
+                          required
+                          placeholder="example@email.com"
+                          className="w-full px-4 py-3 bg-[#F5F7FA] border border-slate-200 rounded-xl text-sm font-semibold text-[#1e1b4b] placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white outline-none transition-all"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-1">
+                        {isZh
+                          ? "孩子年齡及學棋經驗 / 查詢內容 *"
+                          : "Child's Age & Chess Experience *"}
+                      </label>
+                      <textarea
+                        name="message"
+                        rows={2}
+                        required
+                        placeholder={
+                          isZh
+                            ? "例如：7歲、零基礎，想預約週末試堂..."
+                            : "e.g., 7 years old, beginner, looking for weekend trial..."
+                        }
+                        className="w-full px-4 py-3 bg-[#F5F7FA] border border-slate-200 rounded-xl text-sm font-semibold text-[#1e1b4b] placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white outline-none transition-all resize-none"
+                      />
+                    </div>
+
+                    {formError && (
+                      <p className="text-xs font-bold text-red-600 bg-red-50 px-3 py-2 rounded-lg">
+                        {formError}
+                      </p>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full py-3.5 px-6 rounded-xl bg-orange-500 hover:bg-[#1e1b4b] text-white font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20 transition-all active:scale-[0.98] disabled:opacity-60"
+                    >
+                      {isSubmitting ? (
+                        <Loader2 className="w-5 h-5 animate-spin" />
+                      ) : (
+                        <>
+                          <span>
+                            {isZh ? "立即提交預約查詢" : "Submit Free Trial Enquiry"}
+                          </span>
+                          <Send className="w-4 h-4" />
+                        </>
+                      )}
+                    </button>
+                  </form>
                 </div>
               </div>
             </div>
