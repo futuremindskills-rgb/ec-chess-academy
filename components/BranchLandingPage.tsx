@@ -346,8 +346,8 @@ export default function BranchLandingPage({
               priority
             />
             <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2 min-w-0">
-              <span className="font-[1000] text-xs sm:text-base text-[#1e1b4b] tracking-tight truncate uppercase">
-                EC <span className="text-orange-500">CHESS</span>
+              <span className="font-[1000] text-xs sm:text-base text-black tracking-tight truncate uppercase">
+                EC CHESS
               </span>
               <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#1e1b4b] text-[#D6AD55] text-[10px] sm:text-[11px] font-bold w-fit">
                 {t(config.branchTag)}
