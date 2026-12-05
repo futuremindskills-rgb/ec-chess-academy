@@ -89,6 +89,46 @@ const ScallopedWave = ({
   </div>
 );
 
+const SectionHeading = ({
+  badge,
+  title,
+  subtitle,
+  align = "center",
+}: {
+  badge: string;
+  title: string;
+  subtitle?: string;
+  align?: "left" | "center";
+}) => (
+  <div
+    className={`mb-10 sm:mb-12 ${
+      align === "center" ? "text-center max-w-3xl mx-auto" : "max-w-3xl"
+    }`}
+  >
+    <div
+      className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1e1b4b] text-white text-[11px] font-extrabold uppercase tracking-widest mb-4 shadow-md ${
+        align === "center" ? "mx-auto" : ""
+      }`}
+    >
+      <Sparkles className="w-3.5 h-3.5 text-orange-400" />
+      <span>{badge}</span>
+    </div>
+    <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-[1000] text-[#1e1b4b] tracking-tight leading-[1.15] mb-3">
+      {title}
+    </h2>
+    <div
+      className={`w-20 h-1.5 rounded-full bg-gradient-to-r from-orange-500 via-amber-400 to-indigo-600 mb-4 ${
+        align === "center" ? "mx-auto" : ""
+      }`}
+    />
+    {subtitle && (
+      <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+        {subtitle}
+      </p>
+    )}
+  </div>
+);
+
 export default function BranchLandingPage({
   config,
 }: {
@@ -392,20 +432,14 @@ export default function BranchLandingPage({
         </section>
 
         {/* 3.3 BRANCH LOCATION & CLASSROOM GALLERY */}
-        <section className="py-12 sm:py-16 bg-white">
+        <section className="py-14 sm:py-20 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="max-w-3xl mb-8">
-              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-orange-500 mb-2">
-                <Sparkles className="w-3.5 h-3.5" />
-                {t(config.branchTag)}
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-[1000] text-[#1e1b4b] tracking-tight mb-3">
-                {t(config.galleryHeading)}
-              </h2>
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                {t(config.galleryCopy)}
-              </p>
-            </div>
+            <SectionHeading
+              align="left"
+              badge={isZh ? `${t(config.branchTag)} 實景環境` : `${t(config.branchTag)} Campus`}
+              title={t(config.galleryHeading)}
+              subtitle={t(config.galleryCopy)}
+            />
 
             {/* Classroom & Activity Gallery */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 mb-12">
@@ -525,15 +559,16 @@ export default function BranchLandingPage({
         </section>
 
         {/* 3.4 WHY CHOOSE EC CHESS ACADEMY */}
-        <section className="py-12 sm:py-16 bg-[#F5F7FA]">
+        <section className="py-14 sm:py-20 bg-[#F5F7FA]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <h2 className="text-2xl sm:text-4xl font-[1000] text-[#1e1b4b] tracking-tight mb-2">
-                {isZh
+            <SectionHeading
+              badge={isZh ? "學院核心優勢" : "Why Choose Us"}
+              title={
+                isZh
                   ? "為什麼家長選擇 EC Chess Academy？"
-                  : "Why Parents Choose EC Chess Academy"}
-              </h2>
-            </div>
+                  : "Why Parents Choose EC Chess Academy"
+              }
+            />
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
               {pillars.map((pillar) => (
@@ -562,20 +597,21 @@ export default function BranchLandingPage({
         </section>
 
         {/* 3.5 COURSES AND AGE GROUPS */}
-        <section className="py-12 sm:py-16 bg-white">
+        <section className="py-14 sm:py-20 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <h2 className="text-2xl sm:text-4xl font-[1000] text-[#1e1b4b] tracking-tight mb-2">
-                {isZh
+            <SectionHeading
+              badge={isZh ? "分齡分級課程" : "Curriculum"}
+              title={
+                isZh
                   ? "適合4–16歲不同年齡及程度的兒童"
-                  : "Structured Courses for Ages 4–16"}
-              </h2>
-              <p className="text-slate-600 text-sm sm:text-base">
-                {isZh
+                  : "Structured Courses for Ages 4–16"
+              }
+              subtitle={
+                isZh
                   ? "小班教學（1:4–1:6），按學員年齡及棋力安排最合適的進度"
-                  : "Small-group classes (1:4–1:6 ratio) tailored to each student's age and skill level"}
-              </p>
-            </div>
+                  : "Small-group classes (1:4–1:6 ratio) tailored to each student's age and skill level"
+              }
+            />
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mb-10">
               {courses.map((course, idx) => (
@@ -633,15 +669,16 @@ export default function BranchLandingPage({
         </section>
 
         {/* 3.6 PARENT TESTIMONIALS AND STUDENT ACHIEVEMENTS */}
-        <section className="py-12 sm:py-16 bg-[#F5F7FA]">
+        <section className="py-14 sm:py-20 bg-[#F5F7FA]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <h2 className="text-2xl sm:text-4xl font-[1000] text-[#1e1b4b] tracking-tight mb-2">
-                {isZh
+            <SectionHeading
+              badge={isZh ? "口碑與成果" : "Reviews & Results"}
+              title={
+                isZh
                   ? "家長好評及學員成就"
-                  : "Parent Reviews & Student Achievements"}
-              </h2>
-            </div>
+                  : "Parent Reviews & Student Achievements"
+              }
+            />
 
             {/* 3 Parent Reviews */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mb-10">
@@ -769,11 +806,12 @@ export default function BranchLandingPage({
         </section>
 
         {/* 3.8 FAQ ACCORDION */}
-        <section className="py-12 sm:py-16 bg-white">
+        <section className="py-14 sm:py-20 bg-white">
           <div className="max-w-3xl mx-auto px-4 sm:px-6">
-            <h2 className="text-2xl sm:text-4xl font-[1000] text-[#1e1b4b] tracking-tight text-center mb-8">
-              {isZh ? "常見問題 FAQ" : "Frequently Asked Questions"}
-            </h2>
+            <SectionHeading
+              badge={isZh ? "常見疑問" : "FAQ"}
+              title={isZh ? "常見問題 FAQ" : "Frequently Asked Questions"}
+            />
 
             <div className="space-y-3">
               {faqs.map((item, idx) => {
