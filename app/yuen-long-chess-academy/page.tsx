@@ -66,10 +66,10 @@ const yuenLongConfig: BranchLandingConfig = {
       },
     },
     {
-      src: "/demo.webp",
+      src: "/10.jpg",
       alt: {
-        zh: "元朗分校兒童國際象棋試堂評估",
-        en: "Kids International Chess trial assessment at Yuen Long Branch",
+        zh: "元朗分校兒童棋藝試堂評估",
+        en: "Kids chess trial assessment in classroom at Yuen Long Branch",
       },
     },
     {
