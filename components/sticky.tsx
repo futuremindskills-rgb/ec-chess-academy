@@ -5,11 +5,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, ChevronUp, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { useLocale } from "next-intl";
+import { usePathname } from "@/i18n/navigation";
 import { reportWhatsAppConversion } from "@/lib/gtag";
 
 const StickySidebar: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const locale = useLocale();
+  const pathname = usePathname();
   const isZh = locale === "zh";
 
   useEffect(() => {
@@ -24,6 +26,13 @@ const StickySidebar: React.FC = () => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  if (
+    pathname?.includes("/kowloon-chess-academy") ||
+    pathname?.includes("/yuen-long-chess-academy")
+  ) {
+    return null;
+  }
 
   return (
     <div className="fixed right-0 lg:right-2 top-[60%] -translate-y-1/2 z-[300] flex flex-col items-center scale-75 md:scale-90 lg:scale-100 origin-right transition-transform duration-300">

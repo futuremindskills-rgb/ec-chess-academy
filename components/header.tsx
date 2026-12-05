@@ -86,6 +86,13 @@ const Header: React.FC = () => {
     { name: t("nav.blog"), href: "/blog" },
   ];
 
+  if (
+    pathname?.includes("/kowloon-chess-academy") ||
+    pathname?.includes("/yuen-long-chess-academy")
+  ) {
+    return null;
+  }
+
   return (
     <div className="w-full relative z-50 font-sans">
       {/* Main Navbar */}

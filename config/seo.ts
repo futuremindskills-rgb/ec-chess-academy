@@ -639,6 +639,98 @@ export const SEO_CONFIG = {
         breadcrumb: "感謝您",
       },
     } satisfies PageSeoConfig,
+
+    // --- Kowloon Branch Landing Page ---
+    kowloonChessAcademy: {
+      path: "/kowloon-chess-academy",
+      ogImage: "/kow.jpg",
+      robots: { index: true, follow: true },
+      en: {
+        title: "Kowloon Kids International Chess Classes | EC Chess Academy HK",
+        description:
+          "Kowloon children's International Chess classes for ages 4–16. FIDE-certified coaches, small classes (1:4–1:6), beginners welcome. Book a free trial & assessment!",
+        keywords: [
+          "Kowloon chess academy",
+          "Kowloon chess classes",
+          "chess classes for kids Hong Kong",
+          "九龍國際象棋班",
+          "九龍兒童棋班",
+          "九龍兒童國際象棋",
+          "九龍小朋友學國際象棋",
+          "兒童國際象棋課程",
+        ],
+        ogTitle: "九龍兒童國際象棋班 | EC Chess Academy 卓思國際象棋學院",
+        ogDescription:
+          "九龍兒童國際象棋班，適合4–16歲兒童。FIDE認證教練、小班教學、零基礎歡迎。立即預約九龍分校免費試堂及程度評估！",
+        imageAlt: "EC Chess Academy 九龍分校兒童國際象棋課堂環境",
+        breadcrumb: "Kowloon Branch",
+      },
+      zh: {
+        title: "九龍兒童國際象棋班 | EC Chess Academy 卓思國際象棋學院",
+        description:
+          "九龍兒童國際象棋班，適合4–16歲兒童。FIDE認證教練、小班教學、零基礎歡迎。立即預約九龍分校免費試堂及程度評估！",
+        keywords: [
+          "九龍國際象棋班",
+          "九龍兒童棋班",
+          "九龍兒童國際象棋",
+          "九龍小朋友學國際象棋",
+          "兒童國際象棋課程",
+          "Kowloon chess academy",
+          "Kowloon chess classes",
+          "chess classes for kids Hong Kong",
+        ],
+        ogTitle: "九龍兒童國際象棋班 | EC Chess Academy 卓思國際象棋學院",
+        ogDescription:
+          "九龍兒童國際象棋班，適合4–16歲兒童。FIDE認證教練、小班教學、零基礎歡迎。立即預約九龍分校免費試堂及程度評估！",
+        imageAlt: "EC Chess Academy 九龍分校兒童國際象棋課堂環境",
+        breadcrumb: "九龍分校",
+      },
+    } satisfies PageSeoConfig,
+
+    // --- Yuen Long Branch Landing Page ---
+    yuenLongChessAcademy: {
+      path: "/yuen-long-chess-academy",
+      ogImage: "/yew.jpg",
+      robots: { index: true, follow: true },
+      en: {
+        title: "Yuen Long Kids International Chess Classes | EC Chess Academy HK",
+        description:
+          "Yuen Long children's International Chess classes for ages 4–16. FIDE-certified coaches, small classes (1:4–1:6), beginners welcome. Book a free trial & assessment!",
+        keywords: [
+          "Yuen Long chess academy",
+          "Yuen Long chess classes",
+          "chess classes for kids Yuen Long",
+          "元朗國際象棋班",
+          "元朗兒童棋班",
+          "元朗兒童國際象棋",
+          "元朗小朋友學國際象棋",
+        ],
+        ogTitle: "元朗兒童國際象棋班 | EC Chess Academy 卓思國際象棋學院",
+        ogDescription:
+          "元朗兒童國際象棋班，適合4–16歲兒童。FIDE認證教練、小班教學、零基礎歡迎。立即預約元朗分校免費試堂及程度評估！",
+        imageAlt: "EC Chess Academy 元朗分校兒童國際象棋課堂環境",
+        breadcrumb: "Yuen Long Branch",
+      },
+      zh: {
+        title: "元朗兒童國際象棋班 | EC Chess Academy 卓思國際象棋學院",
+        description:
+          "元朗兒童國際象棋班，適合4–16歲兒童。FIDE認證教練、小班教學、零基礎歡迎。立即預約元朗分校免費試堂及程度評估！",
+        keywords: [
+          "元朗國際象棋班",
+          "元朗兒童棋班",
+          "元朗兒童國際象棋",
+          "元朗小朋友學國際象棋",
+          "兒童國際象棋課程",
+          "Yuen Long chess academy",
+          "Yuen Long chess classes",
+        ],
+        ogTitle: "元朗兒童國際象棋班 | EC Chess Academy 卓思國際象棋學院",
+        ogDescription:
+          "元朗兒童國際象棋班，適合4–16歲兒童。FIDE認證教練、小班教學、零基礎歡迎。立即預約元朗分校免費試堂及程度評估！",
+        imageAlt: "EC Chess Academy 元朗分校兒童國際象棋課堂環境",
+        breadcrumb: "元朗分校",
+      },
+    } satisfies PageSeoConfig,
   },
 
   // ==============================================================================

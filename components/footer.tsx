@@ -2,7 +2,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { reportWhatsAppConversion } from "@/lib/gtag";
 import { 
   Phone, 
@@ -18,11 +18,19 @@ import {
 
 export default function Footer() {
   const t = useTranslations("footer");
+  const pathname = usePathname();
   const [email, setEmail] = React.useState<string>("");
 
   React.useEffect(() => {
     setEmail(["enquiry", "ecchess@gmail.com"].join("."));
   }, []);
+
+  if (
+    pathname?.includes("/kowloon-chess-academy") ||
+    pathname?.includes("/yuen-long-chess-academy")
+  ) {
+    return null;
+  }
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
