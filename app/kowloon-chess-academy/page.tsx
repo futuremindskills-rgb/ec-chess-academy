@@ -12,8 +12,8 @@ const kowloonConfig: BranchLandingConfig = {
   phoneDisplay: "+852 4614 4561",
   phoneRaw: "85246144561",
   whatsappPrefill: {
-    zh: "你好！我想查詢【九龍分校】兒童國際象棋試堂及時間表（來自Google搜尋）",
-    en: "Hi! I would like to enquire about the Kowloon Branch kids International Chess free trial & schedule (from Google Search).",
+    zh: "你好！我想查詢【九龍分校】兒童棋藝試堂及時間表（來自Google搜尋）",
+    en: "Hi! I would like to enquire about the Kowloon Branch kids chess, Xiangqi & Go free trial & schedule (from Google Search).",
   },
   addressZh: "九龍城太子道西 348-352 號 Smart-A 薈學坊 3 樓 B 室",
   addressEn: "Room B, 3/F, Smart-A, 348-352 Prince Edward Road West, Kowloon City",

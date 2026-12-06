@@ -12,8 +12,8 @@ const yuenLongConfig: BranchLandingConfig = {
   phoneDisplay: "+852 5406 6800",
   phoneRaw: "85254066800",
   whatsappPrefill: {
-    zh: "你好！我想查詢【元朗分校】兒童國際象棋試堂及時間表（來自Google搜尋）",
-    en: "Hi! I would like to enquire about the Yuen Long Branch kids International Chess free trial & schedule (from Google Search).",
+    zh: "你好！我想查詢【元朗分校】兒童棋藝試堂及時間表（來自Google搜尋）",
+    en: "Hi! I would like to enquire about the Yuen Long Branch kids chess, Xiangqi & Go free trial & schedule (from Google Search).",
   },
   addressZh: "新界元朗壽富街 55 號元朗中心 218 室",
   addressEn: "Room 218, Yuen Long Centre, 55 Sau Fu Street, Yuen Long, NT",
