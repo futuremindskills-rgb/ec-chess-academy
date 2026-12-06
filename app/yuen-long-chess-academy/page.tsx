@@ -59,7 +59,7 @@ const yuenLongConfig: BranchLandingConfig = {
       },
     },
     {
-      src: "/adv.jpg",
+      src: "/11.jpg",
       alt: {
         zh: "元朗分校國際象棋策略及實戰課堂",
         en: "Chess strategy & practice class at Yuen Long Branch",

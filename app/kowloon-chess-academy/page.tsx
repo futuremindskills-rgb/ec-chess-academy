@@ -80,17 +80,17 @@ const kowloonConfig: BranchLandingConfig = {
       },
     },
     {
-      src: "/beginner.jpg",
+      src: "/12.jpg",
       alt: {
         zh: "兒童國際象棋入門課堂練習",
-        en: "Beginner kids International Chess practice",
+        en: "Beginner kids International Chess practice in classroom",
       },
     },
     {
-      src: "/inter.jpg",
+      src: "/13.jpg",
       alt: {
-        zh: "九龍分校進階棋藝班及實戰訓練",
-        en: "Intermediate & practical chess training at Kowloon Branch",
+        zh: "九龍分校學員專注練習棋藝習題",
+        en: "Students solving chess tactic worksheets at Kowloon Branch",
       },
     },
   ],
