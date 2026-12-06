@@ -35,7 +35,7 @@ const kowloonConfig: BranchLandingConfig = {
   },
   heroCopy: {
     zh: "透過國際象棋，培養孩子的專注力、邏輯思維、解難能力及耐性。無論零基礎或已有下棋經驗，都可按年齡及程度安排合適的學習方向。九龍分校現正接受免費試堂及程度評估預約。",
-    en: "Build your child's concentration, logical thinking, problem-solving, and patience through International Chess. Whether a complete beginner or experienced player, our Kowloon Branch is now accepting bookings for free trial lessons and 1-on-1 assessments.",
+    en: "Build your child's concentration, logical thinking, problem-solving, and patience through International Chess. Whether a complete beginner or experienced player, our Kowloon Branch is now accepting bookings for free trial lessons and level assessments.",
   },
   heroImage: "/kow.jpg",
   heroImageAlt: {

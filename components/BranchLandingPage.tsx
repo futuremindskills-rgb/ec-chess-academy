@@ -375,32 +375,20 @@ export default function BranchLandingPage({
                   {t(config.heroCopy)}
                 </p>
 
-                {/* Primary & Secondary CTAs */}
+                {/* Primary WhatsApp CTA */}
                 <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-3 pt-2">
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={handleWhatsAppClick}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-sm sm:text-base shadow-xl shadow-emerald-950/30 transition-all hover:scale-[1.02] active:scale-95 focus:outline-none focus:ring-2 focus:ring-white"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-sm sm:text-base shadow-xl shadow-emerald-950/30 transition-all hover:scale-[1.02] active:scale-95 focus:outline-none focus:ring-2 focus:ring-white"
                   >
                     <MessageCircle className="w-5 h-5 shrink-0" />
                     <span>
                       {isZh
-                        ? "WhatsApp 立即預約免費試堂（1對1程度測試）"
-                        : "WhatsApp Book Free Trial (1-on-1 Assessment)"}
-                    </span>
-                  </a>
-
-                  <a
-                    href={telUrl}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-[#2878D0] hover:bg-[#1f67b8] text-white font-extrabold text-sm sm:text-base shadow-xl transition-all hover:scale-[1.02] active:scale-95 focus:outline-none focus:ring-2 focus:ring-white"
-                  >
-                    <Phone className="w-5 h-5 shrink-0" />
-                    <span>
-                      {isZh
-                        ? `立即致電${t(config.branchName)}查詢`
-                        : `Call ${t(config.branchName)} Now`}
+                        ? "WhatsApp 立即預約免費試堂"
+                        : "WhatsApp Book Free Trial"}
                     </span>
                   </a>
                 </div>
@@ -762,37 +750,25 @@ export default function BranchLandingPage({
             <p className="text-indigo-100/85 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
               {isZh
                 ? "無論孩子是第一次接觸國際象棋，還是希望提升現有棋藝，我們都歡迎預約免費試堂及程度評估。由專業教練了解孩子的程度，推薦合適的課程及學習方向。"
-                : "Whether your child is a complete beginner or looking to sharpen competitive skills, book a free trial class and 1-on-1 level assessment with our coaches."}
+                : "Whether your child is a complete beginner or looking to sharpen competitive skills, book a free trial class and level assessment with our coaches."}
             </p>
             <p className="text-orange-400 font-extrabold text-base sm:text-lg">
               {t(config.ctaBranchLine)}
             </p>
 
-            <div className="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+            <div className="flex justify-center pt-2">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleWhatsAppClick}
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-sm sm:text-base shadow-xl transition-all hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-white"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-sm sm:text-base shadow-xl transition-all hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-white"
               >
                 <MessageCircle className="w-5 h-5 shrink-0" />
                 <span>
                   {isZh
-                    ? "WhatsApp 立即預約免費試堂（1對1程度測試）"
-                    : "WhatsApp Book Free Trial (1-on-1 Assessment)"}
-                </span>
-              </a>
-
-              <a
-                href={telUrl}
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-[#2878D0] hover:bg-[#1f67b8] text-white font-extrabold text-sm sm:text-base shadow-xl transition-all hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-white"
-              >
-                <Phone className="w-5 h-5 shrink-0" />
-                <span>
-                  {isZh
-                    ? `立即致電${t(config.branchName)}查詢`
-                    : `Call ${t(config.branchName)} Now`}
+                    ? "WhatsApp 立即預約免費試堂"
+                    : "WhatsApp Book Free Trial"}
                 </span>
               </a>
             </div>
@@ -939,23 +915,16 @@ export default function BranchLandingPage({
 
       {/* 5. MOBILE STICKY CTA BAR */}
       <div className="fixed bottom-0 left-0 w-full z-50 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.12)] px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))]">
-        <div className="grid grid-cols-2 gap-2.5">
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={handleWhatsAppClick}
-            className="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs sm:text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#1e1b4b]"
-          >
-            <span>{isZh ? "💬 WhatsApp 預約試堂" : "💬 WhatsApp Trial"}</span>
-          </a>
-          <a
-            href={telUrl}
-            className="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-[#2878D0] hover:bg-[#1f67b8] text-white font-extrabold text-xs sm:text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#1e1b4b]"
-          >
-            <span>{isZh ? "📞 致電查詢" : "📞 Call Now"}</span>
-          </a>
-        </div>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={handleWhatsAppClick}
+          className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#1e1b4b]"
+        >
+          <MessageCircle className="w-4 h-4 shrink-0" />
+          <span>{isZh ? "WhatsApp 預約免費試堂" : "WhatsApp Book Free Trial"}</span>
+        </a>
       </div>
     </div>
   );
