@@ -3,7 +3,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
-import { reportWhatsAppConversion } from "@/lib/gtag";
+import BranchSelectorModal from "@/components/BranchSelectorModal";
 import { 
   Phone, 
   Mail, 
@@ -20,6 +20,7 @@ export default function Footer() {
   const t = useTranslations("footer");
   const pathname = usePathname();
   const [email, setEmail] = React.useState<string>("");
+  const [branchModalOpen, setBranchModalOpen] = React.useState(false);
 
   React.useEffect(() => {
     setEmail(["enquiry", "ecchess@gmail.com"].join("."));
@@ -204,14 +205,12 @@ export default function Footer() {
                     <MapPin size={14} />
                     <span>{t("kowloonCity")}</span>
                   </div>
-                  <Link 
-                    href="https://form.wa.link/ecchess" 
-                    target="_blank" 
-                    onClick={() => reportWhatsAppConversion()}
+                  <a 
+                    href="/ecchesskowloon" 
                     className="text-[9px] font-black bg-orange-500 text-white px-2 py-0.5 rounded hover:bg-orange-600 transition-colors"
                   >
                     {t("enquireNow")}
-                  </Link>
+                  </a>
                 </div>
                 <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress" className="text-xs text-slate-300 leading-relaxed mb-2">
                   <span className="font-semibold text-white">Address: </span>
@@ -234,14 +233,12 @@ export default function Footer() {
                     <MapPin size={14} />
                     <span>{t("yuenLong")}</span>
                   </div>
-                  <Link 
-                    href="https://form.wa.link/ecchessylc" 
-                    target="_blank" 
-                    onClick={() => reportWhatsAppConversion()}
+                  <a 
+                    href="/ecchessyuenlong" 
                     className="text-[9px] font-black bg-indigo-500 text-white px-2 py-0.5 rounded hover:bg-indigo-600 transition-colors"
                   >
                     {t("enquireNow")}
-                  </Link>
+                  </a>
                 </div>
                 <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress" className="text-xs text-slate-300 leading-relaxed mb-2">
                   <span className="font-semibold text-white">Address: </span>
@@ -284,15 +281,20 @@ export default function Footer() {
         {/* --- 4. BOTTOM BAR --- */}
         <div className="mt-20 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-8">
           
-          <motion.a 
+          <motion.button 
+            type="button"
             whileHover={{ scale: 1.05 }}
-            href="https://wa.me/852546144561" 
-            target="_blank"
-            className="flex items-center gap-3 bg-[#25D366] px-6 py-3 rounded-2xl shadow-xl border-b-4 border-green-700"
+            onClick={() => setBranchModalOpen(true)}
+            className="flex items-center gap-3 bg-[#25D366] px-6 py-3 rounded-2xl shadow-xl border-b-4 border-green-700 cursor-pointer"
           >
             <MessageCircle size={20} fill="white" />
             <span className="text-sm font-black uppercase tracking-wider">{t("whatsapp")}</span>
-          </motion.a>
+          </motion.button>
+
+          <BranchSelectorModal
+            isOpen={branchModalOpen}
+            onClose={() => setBranchModalOpen(false)}
+          />
 
           <div className="flex flex-col items-center">
             <p className="text-[10px] font-bold opacity-40 uppercase tracking-[0.2em] text-center">

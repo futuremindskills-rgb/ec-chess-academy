@@ -57,7 +57,7 @@ export default function ThankYouPage() {
       campus: isZh ? "九龍城分校" : "Kowloon City Branch",
       address: isZh ? "太子道西 348-352 號 Smart-A 3/B 室" : "Smart-A Unit 3/B, 348-352 Prince Edward Road West",
       phone: "+852 4614 4561",
-      whatsappUrl: "https://form.wa.link/ecchess",
+      whatsappUrl: "/ecchesskowloon",
       bgClass: "bg-gradient-to-br from-amber-500 to-amber-600 text-slate-900",
       btnClass: "bg-slate-900 text-white hover:bg-slate-800",
     },
@@ -65,7 +65,7 @@ export default function ThankYouPage() {
       campus: isZh ? "元朗分校" : "Yuen Long Branch",
       address: isZh ? "壽富街元朗中心 218 室" : "Room 218, Yuen Long Centre, Sau Fu Street",
       phone: "+852 5406 6800",
-      whatsappUrl: "https://form.wa.link/ecchessylc",
+      whatsappUrl: "/ecchessyuenlong",
       bgClass: "bg-gradient-to-br from-indigo-600 to-indigo-700 text-white",
       btnClass: "bg-white text-indigo-700 hover:bg-slate-100",
     },
@@ -239,8 +239,6 @@ export default function ThankYouPage() {
                 </div>
                 <a
                   href={c.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   onClick={() => reportWhatsAppConversion()}
                   className="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-[1000] text-xs uppercase tracking-widest py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/10 transition-all active:scale-95"
                 >

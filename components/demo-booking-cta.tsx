@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { 
@@ -10,9 +10,11 @@ import {
   Crown
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import BranchSelectorModal from "@/components/BranchSelectorModal";
 
 export default function CTASection() {
   const t = useTranslations("home.cta");
+  const [branchModalOpen, setBranchModalOpen] = useState(false);
   return (
     <section className="relative py-16 bg-white overflow-hidden font-sans">
       
@@ -64,12 +66,19 @@ export default function CTASection() {
 
               {/* ACTION BUTTONS */}
               <div className="flex flex-col sm:flex-row gap-4 w-full justify-center pt-2">
-                <Link href="https://wa.me/85246144561" target="_blank">
-                  <button className="w-full sm:w-auto px-8 py-4 bg-white text-[#1e1b4b] rounded-xl font-[1000] uppercase tracking-widest text-xs border-[3px] border-[#1e1b4b] shadow-[5px_5px_0px_#1e1b4b] transition-all hover:translate-y-0.5 hover:shadow-none flex items-center justify-center gap-2">
-                    <MessageCircle size={18} className="fill-current" />
-                    {t("bookFreeTrial")}
-                  </button>
-                </Link>
+                <button
+                  type="button"
+                  onClick={() => setBranchModalOpen(true)}
+                  className="w-full sm:w-auto px-8 py-4 bg-white text-[#1e1b4b] rounded-xl font-[1000] uppercase tracking-widest text-xs border-[3px] border-[#1e1b4b] shadow-[5px_5px_0px_#1e1b4b] transition-all hover:translate-y-0.5 hover:shadow-none flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <MessageCircle size={18} className="fill-current" />
+                  {t("bookFreeTrial")}
+                </button>
+
+                <BranchSelectorModal
+                  isOpen={branchModalOpen}
+                  onClose={() => setBranchModalOpen(false)}
+                />
 
                 <Link href="/courses">
                   <button className="w-full sm:w-auto px-8 py-4 bg-[#1e1b4b] text-white rounded-xl font-[1000] uppercase tracking-widest text-xs border-[3px] border-white/10 transition-all hover:bg-white hover:text-[#1e1b4b] flex items-center justify-center gap-2">

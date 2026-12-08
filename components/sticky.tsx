@@ -6,10 +6,11 @@ import { Sparkles, ChevronUp, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { useLocale } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
-import { reportWhatsAppConversion } from "@/lib/gtag";
+import BranchSelectorModal from "@/components/BranchSelectorModal";
 
 const StickySidebar: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const [branchModalOpen, setBranchModalOpen] = useState(false);
   const locale = useLocale();
   const pathname = usePathname();
   const isZh = locale === "zh";
@@ -84,11 +85,10 @@ const StickySidebar: React.FC = () => {
         </Link>
 
         {/* CHAT NOW BUTTON */}
-        <Link 
-          href="https://wa.me/85246144561" 
-          target="_blank" 
-          onClick={() => reportWhatsAppConversion()}
-          className="group flex flex-col items-center gap-1 lg:gap-2"
+        <button
+          type="button"
+          onClick={() => setBranchModalOpen(true)}
+          className="group flex flex-col items-center gap-1 lg:gap-2 cursor-pointer"
         >
           <motion.div 
             whileHover={{ scale: 1.15, rotate: -12 }}
@@ -104,7 +104,12 @@ const StickySidebar: React.FC = () => {
           <span className={`text-[8px] lg:text-[10px] font-[1000] text-white uppercase text-center leading-none tracking-tighter ${isZh ? 'font-bold' : ''}`}>
             {isZh ? <>立即<br/>查詢</> : <>Chat <br/> Now</>}
           </span>
-        </Link>
+        </button>
+
+        <BranchSelectorModal
+          isOpen={branchModalOpen}
+          onClose={() => setBranchModalOpen(false)}
+        />
 
         {/* SCROLL TO TOP - Animated Presence */}
         <AnimatePresence>
