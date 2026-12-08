@@ -11,6 +11,7 @@ const kowloonConfig: BranchLandingConfig = {
   branchName: { zh: "九龍分校", en: "Kowloon Branch" },
   phoneDisplay: "+852 4614 4561",
   phoneRaw: "85246144561",
+  whatsappPath: "/ecchesskowloon",
   whatsappPrefill: {
     zh: "你好！我想查詢【九龍分校】兒童棋藝試堂及時間表（來自Google搜尋）",
     en: "Hi! I would like to enquire about the Kowloon Branch kids chess, Xiangqi & Go free trial & schedule (from Google Search).",

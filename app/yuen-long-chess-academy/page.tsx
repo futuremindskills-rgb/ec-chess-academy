@@ -11,6 +11,7 @@ const yuenLongConfig: BranchLandingConfig = {
   branchName: { zh: "元朗分校", en: "Yuen Long Branch" },
   phoneDisplay: "+852 5406 6800",
   phoneRaw: "85254066800",
+  whatsappPath: "/ecchessyuenlong",
   whatsappPrefill: {
     zh: "你好！我想查詢【元朗分校】兒童棋藝試堂及時間表（來自Google搜尋）",
     en: "Hi! I would like to enquire about the Yuen Long Branch kids chess, Xiangqi & Go free trial & schedule (from Google Search).",

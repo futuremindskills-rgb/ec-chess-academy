@@ -37,6 +37,7 @@ export interface BranchLandingConfig {
   branchName: LocalizedText;
   phoneDisplay: string;
   phoneRaw: string; // e.g. "85246144561"
+  whatsappPath?: string; // e.g. "/ecchesskowloon"
   whatsappPrefill: LocalizedText;
   addressZh: string;
   addressEn: string;
@@ -147,9 +148,11 @@ export default function BranchLandingPage({
     router.replace(pathname, { locale: nextLocale });
   };
 
-  const whatsappUrl = `https://wa.me/${config.phoneRaw}?text=${encodeURIComponent(
-    t(config.whatsappPrefill)
-  )}`;
+  const whatsappUrl = config.whatsappPath
+    ? `${config.whatsappPath}?lang=${isZh ? "zh" : "en"}`
+    : `https://wa.me/${config.phoneRaw}?text=${encodeURIComponent(
+        t(config.whatsappPrefill)
+      )}`;
   const telUrl = `tel:+${config.phoneRaw}`;
 
   const handleWhatsAppClick = () => {

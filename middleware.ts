@@ -66,6 +66,8 @@ export default async function middleware(req: NextRequest) {
   if (
     pathname === "/login" ||
     pathname === "/payment-status" ||
+    pathname === "/ecchesskowloon" ||
+    pathname === "/ecchessyuenlong" ||
     pathname.startsWith("/admin") ||
     pathname.startsWith("/api")
   ) {
