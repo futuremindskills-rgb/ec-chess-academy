@@ -149,7 +149,7 @@ export default function BranchLandingPage({
   };
 
   const whatsappUrl = config.whatsappPath
-    ? `${config.whatsappPath}?lang=${isZh ? "zh" : "en"}`
+    ? config.whatsappPath
     : `https://wa.me/${config.phoneRaw}?text=${encodeURIComponent(
         t(config.whatsappPrefill)
       )}`;
