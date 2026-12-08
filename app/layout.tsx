@@ -41,39 +41,6 @@ export default function RootLayout({
       className={`${GeistSans.variable} ${GeistMono.variable}`}
     >
       <head>
-        {/* Google Tag (AW-11267158852) */}
-        <script
-          async
-          src="https://www.googletagmanager.com/gtm.js?id=AW-11267158852"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());`,
-          }}
-        />
-
-        {/* Event snippet for WhatsApp Button Click conversion page */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `function gtag_report_conversion(url) {
-  var callback = function () {
-    if (typeof(url) != 'undefined') {
-      window.location = url;
-    }
-  };
-  if (typeof gtag === 'function') {
-    gtag('event', 'conversion', {
-        'send_to': 'AW-11267158852/zaDOCJektJUcEMTmzPwp',
-        'event_callback': callback
-    });
-  } else if (typeof(url) != 'undefined') {
-    window.location = url;
-  }
-  return false;
-}`,
-          }}
-        />
-
         {/* Google Analytics */}
         {SEO_CONFIG.analytics.googleAnalyticsId && (
           <>
@@ -99,7 +66,7 @@ export default function RootLayout({
 
         {/* Google Tag Manager */}
         {SEO_CONFIG.analytics.googleTagManagerId && (
-          <Script id="gtm-script" strategy="lazyOnload">
+          <Script id="gtm-script" strategy="afterInteractive">
             {`
               (function(w,d,s,l,i){
                 w[l]=w[l]||[];
