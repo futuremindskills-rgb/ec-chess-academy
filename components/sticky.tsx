@@ -80,7 +80,7 @@ const StickySidebar: React.FC = () => {
             />
           </motion.div>
           <span className={`text-[8px] lg:text-[10px] font-[1000] text-white uppercase text-center leading-none tracking-tighter ${isZh ? 'font-bold' : ''}`}>
-            {isZh ? <>預約<br/>試堂</> : <>Book <br/> Trial</>}
+            {isZh ? <>免費<br/>試堂</> : <>Free <br/> Trial</>}
           </span>
         </Link>
 

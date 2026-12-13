@@ -10,8 +10,8 @@ export default function FinalCTASection() {
   const benefits = [
     {
       icon: <Star className="w-6 h-6" />,
-      text: isZh ? "專業試堂" : "Trial Assessment",
-      subtext: isZh ? "因材施教" : "Personalized placement",
+      text: isZh ? "免費試聽課" : "Free Trial Class",
+      subtext: isZh ? "無需承諾" : "No commitment needed",
     },
     {
       icon: <Users className="w-6 h-6" />,
@@ -74,7 +74,7 @@ export default function FinalCTASection() {
 
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
             <button className="group bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-gray-900 font-bold py-5 px-12 rounded-xl text-lg flex items-center gap-3 shadow-lg shadow-amber-500/20 hover:shadow-xl transition-all duration-300">
-              <span>{isZh ? "預約試堂" : "Book Trial Class"}</span>
+              <span>{isZh ? "預約免費試聽" : "Book Free Trial"}</span>
               <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </button>
             

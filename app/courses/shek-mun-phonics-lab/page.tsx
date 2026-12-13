@@ -720,7 +720,7 @@ export default function ShekMunPhonicsLabPage() {
           
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-950 text-[11px] sm:text-xs font-black uppercase tracking-wider shadow-lg">
             <Sparkles size={13} className="shrink-0" />
-            <span>{isZh ? "名額有限・立即預約試堂" : "Limited Slots Available"}</span>
+            <span>{isZh ? "名額有限・立即預約免費試堂" : "Limited Slots Available"}</span>
           </div>
 
           <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-5xl font-[1000] tracking-tight uppercase leading-tight sm:leading-none">
@@ -730,8 +730,8 @@ export default function ShekMunPhonicsLabPage() {
 
           <p className="text-slate-300 font-medium text-xs sm:text-sm md:text-base lg:text-lg max-w-2xl mx-auto leading-relaxed px-2">
             {isZh
-              ? "歡迎預約專業棋藝程度評估及試堂體驗，讓大師級教練助您的孩子建立專注力與自信心。"
-              : "Book a professional tactical assessment and trial class today. Let master coaches guide your child toward peak mental focus."}
+              ? "歡迎預約免費棋藝程度評估及試堂體驗，讓大師級教練助您的孩子建立專注力與自信心。"
+              : "Book a free tactical assessment and trial class today. Let master coaches guide your child toward peak mental focus."}
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-2 sm:pt-4 max-w-md sm:max-w-none mx-auto">
@@ -744,7 +744,7 @@ export default function ShekMunPhonicsLabPage() {
               className="inline-flex items-center justify-center gap-2.5 sm:gap-3 bg-[#25D366] hover:bg-[#20ba59] text-slate-950 font-[1000] px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl sm:rounded-2xl shadow-xl text-xs sm:text-sm uppercase tracking-wider transition-all text-center"
             >
               <MessageCircle size={18} className="fill-current shrink-0" />
-              <span>{isZh ? "即時 WhatsApp 預約試堂" : "Book via WhatsApp Now"}</span>
+              <span>{isZh ? "即時 WhatsApp 預約免費試堂" : "Book Free Trial via WhatsApp"}</span>
             </motion.a>
 
             <Link

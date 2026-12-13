@@ -17,7 +17,7 @@
       "blog": "Blog"
     },
     "contactUs": "Contact Us",
-    "bookFreeDemo": "Book a Demo",
+    "bookFreeDemo": "Book a Free Demo",
     "switchLanguage": "中文"
   },
   "footer": {
@@ -53,7 +53,7 @@
       "feature1": "FIDE Coaches",
       "feature2": "Ages 3+ Growth",
       "feature3": "HK Competitions",
-      "bookDemo": "Book a Demo",
+      "bookDemo": "Book a Free Demo",
       "exploreCourses": "Explore Courses"
     },
     "programs": {
@@ -138,7 +138,7 @@
       "titleLine1": "Ready to make",
       "titleLine2": "YOUR MOVE?",
       "description": "Unlock focus and strategic thinking. Join HK's premier Academy today.",
-      "bookFreeTrial": "Book Trial Lesson",
+      "bookFreeTrial": "Book Free Trial",
       "viewCourses": "View Courses",
       "fideCertified": "FIDE Certified",
       "hkRepresentative": "Hong Kong Representative"

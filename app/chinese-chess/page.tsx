@@ -288,7 +288,7 @@ export default function ChineseChessPage() {
             </h2>
             <div className="flex flex-col sm:flex-row justify-center gap-6">
                 <Link href="/contact" className="inline-flex items-center justify-center gap-4 bg-slate-900 text-white px-12 py-6 rounded-3xl font-black uppercase tracking-widest hover:scale-105 transition-transform border-4 border-white shadow-2xl">
-                {isZh ? "預約試課" : "Book Trial Lesson"} <ArrowRight />
+                {isZh ? "預約免費試課" : "Book Free Trial"} <ArrowRight />
                 </Link>
             </div>
           </div>
