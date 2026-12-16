@@ -15,6 +15,7 @@ import {
 import { useLocale } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { reportWhatsAppConversion } from '@/lib/gtag';
+import { getWebsiteWhatsAppUrl } from '@/lib/whatsapp';
 
 const ContactSection: React.FC = () => {
   const router = useRouter();
@@ -66,7 +67,7 @@ const ContactSection: React.FC = () => {
       icon: <Smartphone className="w-5 h-5 text-slate-900" />,
       cardBg: "bg-[#FFD700]", 
       textColor: "text-slate-900",
-      link: "/ecchesskowloon"
+      link: getWebsiteWhatsAppUrl("kowloon", locale)
     },
     {
       title: isZh ? "元朗分校支援" : "Yuen Long Support",
@@ -74,7 +75,7 @@ const ContactSection: React.FC = () => {
       icon: <Smartphone className="w-5 h-5 text-white" />,
       cardBg: "bg-[#4F46E5]", 
       textColor: "text-white",
-      link: "/ecchessyuenlong"
+      link: getWebsiteWhatsAppUrl("yuenLong", locale)
     }
   ];
 
@@ -133,6 +134,8 @@ const ContactSection: React.FC = () => {
                 <motion.a
                   key={idx}
                   href={method.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => reportWhatsAppConversion()}
                   className={`${method.cardBg} block p-5 rounded-[25px] shadow-lg relative group overflow-hidden transition-all hover:-translate-y-1`}
                 >

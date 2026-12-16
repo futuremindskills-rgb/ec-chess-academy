@@ -148,11 +148,9 @@ export default function BranchLandingPage({
     router.replace(pathname, { locale: nextLocale });
   };
 
-  const whatsappUrl = config.whatsappPath
-    ? config.whatsappPath
-    : `https://wa.me/${config.phoneRaw}?text=${encodeURIComponent(
-        t(config.whatsappPrefill)
-      )}`;
+  const whatsappUrl = `https://wa.me/${config.phoneRaw}?text=${encodeURIComponent(
+    t(config.whatsappPrefill)
+  )}`;
   const telUrl = `tel:+${config.phoneRaw}`;
 
   const handleWhatsAppClick = () => {

@@ -4,6 +4,8 @@ import React, { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useLocale } from "next-intl";
 import { MapPin, MessageCircle, X, ArrowRight } from "lucide-react";
+import { getWebsiteWhatsAppUrl } from "@/lib/whatsapp";
+import { reportWhatsAppConversion } from "@/lib/gtag";
 
 interface BranchSelectorModalProps {
   isOpen: boolean;
@@ -34,8 +36,7 @@ export default function BranchSelectorModal({
       address: isZh
         ? "太子道西 348-352 號 Smart-A 3/B 室"
         : "Room B, 3/F, 352 Prince Edward Road West",
-      phone: "+852 4614 4561",
-      href: "/ecchesskowloon",
+      href: getWebsiteWhatsAppUrl("kowloon", locale),
       accent: "bg-orange-500",
       borderHover: "hover:border-orange-500",
     },
@@ -44,8 +45,7 @@ export default function BranchSelectorModal({
       address: isZh
         ? "元朗壽富街 55 號元朗中心 218 室"
         : "Room 218, Yuen Long Centre, 55 Sau Fu Street",
-      phone: "+852 5406 6800",
-      href: "/ecchessyuenlong",
+      href: getWebsiteWhatsAppUrl("yuenLong", locale),
       accent: "bg-indigo-600",
       borderHover: "hover:border-indigo-600",
     },
@@ -75,24 +75,29 @@ export default function BranchSelectorModal({
         <div className="mb-5 pr-8">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#25D366]/10 text-[#1aa34a] text-xs font-extrabold uppercase tracking-wider mb-2">
             <MessageCircle className="w-3.5 h-3.5" />
-            <span>{isZh ? "WhatsApp 試堂查詢" : "WhatsApp Enquiry"}</span>
+            <span>{isZh ? "WhatsApp 免費試堂查詢" : "WhatsApp Free Trial"}</span>
           </div>
           <h3 className="text-xl sm:text-2xl font-[1000] text-[#1e1b4b] tracking-tight">
             {isZh ? "請選擇意向分校" : "Select Your Preferred Branch"}
           </h3>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
             {isZh
-              ? "選擇分校後將前往簡單試堂預約表格並連接 WhatsApp。"
-              : "Choose a branch to open our quick trial enquiry form & WhatsApp."}
+              ? "選擇分校後將直接開啟 WhatsApp 與我們聯絡。"
+              : "Choose a branch to open WhatsApp and chat with our team directly."}
           </p>
         </div>
 
         <div className="space-y-3">
           {branches.map((branch) => (
             <a
-              key={branch.href}
+              key={branch.name}
               href={branch.href}
-              onClick={onClose}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                reportWhatsAppConversion();
+                onClose();
+              }}
               className={`group block p-4 rounded-2xl bg-slate-50 border-2 border-slate-200/80 ${branch.borderHover} hover:bg-white transition-all shadow-sm`}
             >
               <div className="flex items-center justify-between gap-3">

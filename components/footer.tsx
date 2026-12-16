@@ -1,9 +1,11 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import BranchSelectorModal from "@/components/BranchSelectorModal";
+import { getWebsiteWhatsAppUrl } from "@/lib/whatsapp";
+import { reportWhatsAppConversion } from "@/lib/gtag";
 import { 
   Phone, 
   Mail, 
@@ -18,6 +20,7 @@ import {
 
 export default function Footer() {
   const t = useTranslations("footer");
+  const locale = useLocale();
   const pathname = usePathname();
   const [email, setEmail] = React.useState<string>("");
   const [branchModalOpen, setBranchModalOpen] = React.useState(false);
@@ -206,7 +209,10 @@ export default function Footer() {
                     <span>{t("kowloonCity")}</span>
                   </div>
                   <a 
-                    href="/ecchesskowloon" 
+                    href={getWebsiteWhatsAppUrl("kowloon", locale)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => reportWhatsAppConversion()}
                     className="text-[9px] font-black bg-orange-500 text-white px-2 py-0.5 rounded hover:bg-orange-600 transition-colors"
                   >
                     {t("enquireNow")}
@@ -234,7 +240,10 @@ export default function Footer() {
                     <span>{t("yuenLong")}</span>
                   </div>
                   <a 
-                    href="/ecchessyuenlong" 
+                    href={getWebsiteWhatsAppUrl("yuenLong", locale)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => reportWhatsAppConversion()}
                     className="text-[9px] font-black bg-indigo-500 text-white px-2 py-0.5 rounded hover:bg-indigo-600 transition-colors"
                   >
                     {t("enquireNow")}
