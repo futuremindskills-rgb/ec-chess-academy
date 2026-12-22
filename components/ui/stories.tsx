@@ -16,6 +16,32 @@ import { useLocale } from "next-intl";
 
 const successStories = [
   {
+    name: "Yang's Cup Go Champion",
+    chineseName: "卓思圍棋學員",
+    age: 7,
+    location: "Hong Kong",
+    locationZh: "香港",
+    duration: "Go (Weiqi) Training",
+    beforeRating: "Youth Seedling",
+    beforeRatingZh: "青苗組別",
+    afterRating: "1st Place (Champion)",
+    afterRatingZh: "全場冠軍",
+    beforeResult: "Inter-School Contender",
+    beforeResultZh: "全港學界參賽代表",
+    afterResult: "9th Yang's Cup HK Inter-School Go (Group B)",
+    afterResultZh: "第九屆楊士海盃全港學界圍棋大賽（青苗B組）冠軍",
+    insight:
+      "Trained under Coach Yiu at EC Chess Academy, our young Go student achieved 1st Place Champion in Youth Seedling Group B at the 9th Yang's Cup Hong Kong Inter-School Go Competition.",
+    insightZh:
+      "在卓思棋院姚 Sir 悉心指導下，本院圍棋學員於「第九屆楊士海盃全港學界圍棋大賽（青苗B組）」勇奪冠軍，表現卓越。",
+    images: ["/yang-cup-go-champion.jpg"],
+    cardBg: "bg-[#ECFDF5]",
+    accent: "text-emerald-600",
+    glow: "shadow-emerald-200/70",
+    pattern:
+      "data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='2' fill='%23059669' fill-opacity='0.08' /%3E%3C/svg%3E",
+  },
+  {
     name: "Ng Kwun Wang",
     chineseName: "吳冠宏",
     age: 14,

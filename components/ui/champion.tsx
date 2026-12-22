@@ -5,6 +5,8 @@ import { useLocale } from "next-intl";
 
 // Extracting all unique images from the data
 const allChampionImages = [
+  // 9th Yang's Cup Go Champion (Anonymous)
+  { url: "/yang-cup-go-champion.jpg", name: "9th Yang's Cup Go Champion" },
   // Student 1
   { url: "/ng1.jpg", name: "Ng Kwun Wang" },
   { url: "/ng2.jpg", name: "Ng Kwun Wang" },
