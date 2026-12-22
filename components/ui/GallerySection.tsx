@@ -33,18 +33,36 @@ export default function FullGalleryPage() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const featuredAlbum = {
+      id: "yang-cup-go-2026",
+      title: isZh
+        ? "第九屆楊士海盃全港學界圍棋大賽"
+        : "9th Yang's Cup HK Inter-School Go",
+      category: "Awards",
+      description: isZh
+        ? "本院圍棋學員勇奪青苗B組冠軍。"
+        : "EC Chess Academy Go student wins Youth Seedling Group B Champion.",
+      images: [
+        {
+          id: "yang-cup-go-1",
+          src: "/yang-cup-go-champion.jpg",
+        },
+      ],
+    };
+
     async function fetchGallery() {
       try {
         const data = await getAlbums();
-        setAlbums(data);
+        setAlbums([featuredAlbum, ...(Array.isArray(data) ? data : [])]);
       } catch (error) {
         console.error("Failed to fetch gallery:", error);
+        setAlbums([featuredAlbum]);
       } finally {
         setIsLoading(false);
       }
     }
     fetchGallery();
-  }, []);
+  }, [isZh]);
 
   // Filter Albums by Category
   const filteredAlbums = activeCategory === "全部" || activeCategory === "All"
