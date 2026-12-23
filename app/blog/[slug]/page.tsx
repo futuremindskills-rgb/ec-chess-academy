@@ -1,4 +1,5 @@
 import { getBlogPosts } from "@/app/actions/adminActions";
+import { getFeaturedArticleBySlug, FEATURED_ARTICLES, ArticleSection } from "@/lib/featured-articles";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { 
@@ -23,13 +24,35 @@ interface Props {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const posts = await getBlogPosts();
   let decodedSlug = params.slug;
   try {
     decodedSlug = decodeURIComponent(params.slug);
   } catch (e) {
     // fallback if already decoded
   }
+
+  const featured = getFeaturedArticleBySlug(decodedSlug) || getFeaturedArticleBySlug(params.slug);
+  if (featured) {
+    let locale = "en";
+    try {
+      locale = await getLocale();
+    } catch {
+      locale = "en";
+    }
+    const loc = locale === "zh" ? featured.zh : featured.en;
+    return {
+      title: `${loc.title} | EC Chess Academy HK`,
+      description: loc.excerpt,
+      openGraph: {
+        title: loc.title,
+        description: loc.excerpt,
+        images: [{ url: featured.image, width: 1200, height: 675, alt: loc.title }],
+        type: "article",
+      },
+    };
+  }
+
+  const posts = await getBlogPosts();
   const post = posts.find((p: any) => p.slug === decodedSlug || p.slug === params.slug);
   if (!post) return { title: "Post Not Found" };
 
@@ -43,20 +66,47 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogDetailPage({ params }: Props) {
   const locale = await getLocale();
   const isZh = locale === "zh";
-  const posts = await getBlogPosts();
   let decodedSlug = params.slug;
   try {
     decodedSlug = decodeURIComponent(params.slug);
   } catch (e) {
     // fallback if already decoded
   }
-  const post = posts.find((p: any) => p.slug === decodedSlug || p.slug === params.slug);
+
+  const featured = getFeaturedArticleBySlug(decodedSlug) || getFeaturedArticleBySlug(params.slug);
+  const posts = await getBlogPosts();
+
+  let post: any = null;
+  let sections: ArticleSection[] | null = null;
+
+  if (featured) {
+    const loc = isZh ? featured.zh : featured.en;
+    post = {
+      slug: featured.slug,
+      date: featured.date,
+      image: featured.image,
+      title: loc.title,
+      excerpt: loc.excerpt,
+      category: loc.category,
+      readTime: loc.readTime,
+      content: loc.content,
+    };
+    sections = loc.sections;
+  } else {
+    post = posts.find((p: any) => p.slug === decodedSlug || p.slug === params.slug);
+  }
 
   if (!post) notFound();
 
-  const relatedPosts = posts
-    .filter((p: any) => p.slug !== post.slug && p.category === post.category)
-    .slice(0, 3);
+  const otherBuiltIn = FEATURED_ARTICLES.filter((a) => a.slug !== post.slug).map((a) => {
+    const loc = isZh ? a.zh : a.en;
+    return { slug: a.slug, image: a.image, title: loc.title, readTime: loc.readTime, category: loc.category };
+  });
+
+  const relatedPosts = [
+    ...otherBuiltIn,
+    ...posts.filter((p: any) => p.slug !== post.slug),
+  ].slice(0, 3);
 
   return (
     <main className="bg-white min-h-screen pb-20 selection:bg-teal-100">
@@ -91,8 +141,8 @@ export default async function BlogDetailPage({ params }: Props) {
 
             <div className="flex flex-wrap items-center gap-8 text-slate-300">
                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full border-2 border-teal-500/30 p-0.5">
-                    <img src="/api/placeholder/100/100" className="w-full h-full rounded-full object-cover" alt={isZh ? "作者" : "Author"} />
+                  <div className="w-12 h-12 rounded-full border-2 border-teal-500/30 p-0.5 overflow-hidden">
+                    <img src="/herman.jpg" className="w-full h-full rounded-full object-cover" alt={isZh ? "總教練 Herman Wong" : "Head Coach Herman Wong"} />
                   </div>
                   <div>
                     <p className="text-sm font-bold text-white">Herman Wong</p>
@@ -138,17 +188,79 @@ export default async function BlogDetailPage({ params }: Props) {
               <div className="px-6 md:px-16 py-12 md:py-20">
                 <article className="prose prose-lg prose-slate max-w-none 
                   prose-headings:text-slate-900 prose-headings:font-bold
-                  prose-p:text-slate-600 prose-p:leading-loose prose-p:mb-8
+                  prose-p:text-slate-600 prose-p:leading-loose prose-p:mb-6
                   prose-strong:text-slate-900
-                  prose-blockquote:border-l-4 prose-blockquote:border-teal-500 prose-blockquote:bg-teal-50/50 prose-blockquote:p-8 prose-blockquote:rounded-r-2xl prose-blockquote:italic
                   prose-img:rounded-3xl prose-img:shadow-2xl
                   prose-li:text-slate-600
                 ">
-                  {/* IMPORTANT: If post.content is a string with newlines but no HTML tags, 
-                      use a helper to preserve the structure */}
-                  <div className="whitespace-pre-line">
-                    {post.content}
-                  </div>
+                  {sections ? (
+                    <div className="space-y-8">
+                      {sections.map((sec, idx) => (
+                        <section key={idx} className="space-y-4">
+                          {sec.heading && (
+                            <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight pt-4 border-t border-slate-100 first:border-t-0 first:pt-0">
+                              {sec.heading}
+                            </h2>
+                          )}
+                          {sec.paragraphs?.map((para, pIdx) => (
+                            <p key={pIdx} className="text-slate-600 text-base md:text-lg leading-[1.85]">
+                              {para}
+                            </p>
+                          ))}
+                          {sec.bullets && (
+                            <div className="grid gap-4 my-6">
+                              {sec.bullets.map((b, bIdx) => (
+                                <div
+                                  key={bIdx}
+                                  className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80"
+                                >
+                                  <p className="font-extrabold text-slate-900 text-base md:text-lg mb-1.5">
+                                    {b.label}
+                                  </p>
+                                  <p className="text-slate-600 text-sm md:text-base leading-relaxed m-0">
+                                    {b.detail}
+                                  </p>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                          {sec.callout && (
+                            <blockquote className="border-l-4 border-teal-500 bg-teal-50/70 p-6 md:p-7 rounded-r-2xl my-6 not-italic">
+                              <p className="font-extrabold text-slate-900 text-base md:text-lg mb-1.5">
+                                {sec.callout.title}
+                              </p>
+                              <p className="text-slate-700 text-sm md:text-base leading-relaxed m-0">
+                                {sec.callout.body}
+                              </p>
+                            </blockquote>
+                          )}
+                        </section>
+                      ))}
+
+                      <div className="mt-10 p-7 md:p-8 rounded-3xl bg-[#1e1b4b] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                        <div>
+                          <p className="text-xs font-extrabold uppercase tracking-widest text-orange-400 mb-1">
+                            {isZh ? "免費試堂及棋力評估" : "Free Trial & Level Assessment"}
+                          </p>
+                          <p className="text-lg md:text-xl font-extrabold text-white m-0">
+                            {isZh
+                              ? "想親身體驗 EC 卓思棋院的 FIDE 標準教學？"
+                              : "Ready to experience FIDE-standard coaching first-hand?"}
+                          </p>
+                        </div>
+                        <Link
+                          href="/contact"
+                          className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-white hover:text-[#1e1b4b] text-white font-extrabold text-sm transition-colors no-underline"
+                        >
+                          {isZh ? "預約免費試堂" : "Book Free Trial"} <ChevronRight size={16} />
+                        </Link>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="whitespace-pre-line">
+                      {post.content}
+                    </div>
+                  )}
                 </article>
 
                 <div className="mt-16 pt-10 border-t border-slate-100 flex flex-wrap items-center justify-between gap-6">

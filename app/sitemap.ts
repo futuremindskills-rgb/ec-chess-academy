@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { SEO_CONFIG, PageKey } from "@/config/seo";
 import { getBlogPosts, getTournaments } from "@/app/actions/adminActions";
+import { FEATURED_ARTICLES } from "@/lib/featured-articles";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { site, pages } = SEO_CONFIG;
@@ -23,6 +24,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             [site.hreflang.en]: `${baseUrl}/en${page.path}`,
             [site.hreflang.zh]: `${baseUrl}/zh${page.path}`,
             "x-default": `${baseUrl}/en${page.path}`,
+          },
+        },
+      });
+    }
+  });
+
+  // Built-in featured blog articles
+  FEATURED_ARTICLES.forEach((article) => {
+    for (const locale of site.locales) {
+      entries.push({
+        url: `${baseUrl}/${locale}/blog/${article.slug}`,
+        lastModified: new Date(article.date),
+        changeFrequency: "weekly",
+        priority: 0.8,
+        alternates: {
+          languages: {
+            [site.hreflang.en]: `${baseUrl}/en/blog/${article.slug}`,
+            [site.hreflang.zh]: `${baseUrl}/zh/blog/${article.slug}`,
+            "x-default": `${baseUrl}/en/blog/${article.slug}`,
           },
         },
       });

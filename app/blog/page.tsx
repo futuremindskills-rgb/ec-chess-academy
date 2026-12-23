@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import BlogBanner from "@/components/ui/blogBanner";
 import { getBlogPosts } from "@/app/actions/adminActions";
+import { FEATURED_ARTICLES } from "@/lib/featured-articles";
 import { useLocale } from "next-intl";
 
 export default function BlogPage() {
@@ -31,18 +32,37 @@ export default function BlogPage() {
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
+    const builtInPosts = FEATURED_ARTICLES.map((article) => {
+      const loc = isZh ? article.zh : article.en;
+      return {
+        id: article.id,
+        slug: article.slug,
+        featured: article.featured,
+        date: article.date,
+        image: article.image,
+        title: loc.title,
+        excerpt: loc.excerpt,
+        category: loc.category,
+        readTime: loc.readTime,
+      };
+    });
+
     async function fetchData() {
       try {
         const data = await getBlogPosts();
-        setPosts(data || []);
+        const dbPosts = Array.isArray(data)
+          ? data.filter((p: any) => !builtInPosts.some((b) => b.slug === p.slug))
+          : [];
+        setPosts([...builtInPosts, ...dbPosts]);
       } catch (error) {
         console.error("Failed to fetch blog posts:", error);
+        setPosts(builtInPosts);
       } finally {
         setIsLoading(false);
       }
     }
     fetchData();
-  }, []);
+  }, [isZh]);
 
   const featuredPost = posts.find((post) => post.featured) || posts[0];
 
