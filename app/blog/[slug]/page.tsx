@@ -427,6 +427,36 @@ export default async function BlogDetailPage({ params }: Props) {
                               </p>
                             </blockquote>
                           )}
+                          {sec.images && sec.images.length > 0 && (
+                            <div
+                              className={`grid gap-4 my-6 ${
+                                sec.images.length === 1
+                                  ? "grid-cols-1"
+                                  : "grid-cols-1 sm:grid-cols-2"
+                              }`}
+                            >
+                              {sec.images.map((img, iIdx) => (
+                                <figure
+                                  key={iIdx}
+                                  className="m-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm"
+                                >
+                                  <img
+                                    src={img.src}
+                                    alt={img.caption}
+                                    loading="lazy"
+                                    className={`w-full object-cover m-0 rounded-none shadow-none ${
+                                      sec.images && sec.images.length === 1
+                                        ? "h-64 md:h-96"
+                                        : "h-48 md:h-56"
+                                    }`}
+                                  />
+                                  <figcaption className="px-4 py-2.5 text-xs md:text-sm font-semibold text-slate-600 text-center bg-white border-t border-slate-100">
+                                    {img.caption}
+                                  </figcaption>
+                                </figure>
+                              ))}
+                            </div>
+                          )}
                         </section>
                       ))}
 
