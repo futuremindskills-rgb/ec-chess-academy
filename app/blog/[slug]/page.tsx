@@ -2,7 +2,7 @@ import { getBlogPosts } from "@/app/actions/adminActions";
 import { getFeaturedArticleBySlug, FEATURED_ARTICLES, ArticleSection, ArticleFaq } from "@/lib/featured-articles";
 import { SEO_CONFIG } from "@/config/seo";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { 
   Calendar, 
   Clock, 
@@ -465,6 +465,9 @@ export default async function BlogDetailPage({ params }: Props) {
                               : "Ready to experience FIDE-standard coaching first-hand?"}
                           </p>
                           <div className="flex flex-wrap gap-4 mt-3 text-xs font-bold">
+                            <Link href="/achievements" className="text-teal-300 hover:text-white underline">
+                              {isZh ? "查看學員賽事成績" : "View Student Achievements"}
+                            </Link>
                             <Link href="/international-chess" className="text-teal-300 hover:text-white underline">
                               {isZh ? "查看國際象棋課程詳情" : "Explore International Chess"}
                             </Link>

@@ -62,137 +62,137 @@ export const FEATURED_ARTICLES: FeaturedArticle[] = [
     image: "/why-choose-ec-chess.jpg",
     en: {
       title:
-        "Why Choose EC Chess Academy? Inside Hong Kong's FIDE-Standard Approach to Raising Thinkers",
+        "Why Choose EC Chess Academy? 6 Things Hong Kong Parents Look For in Chess Classes",
       seoTitle:
-        "Why Choose EC Chess Academy HK | Kids Chess Classes & FIDE Coaches",
+        "Why Choose EC Chess Academy HK | Kids Chess Classes (Ages 4–16)",
       excerpt:
-        "Most chess classes teach kids how the pieces move and leave the rest to guesswork. Compare EC Chess Academy's FIDE-certified coaches, 1:4–1:6 small groups, and 3-tier curriculum across Kowloon City, Yuen Long & Shek Mun.",
+        "Choosing a chess academy in Hong Kong? See how EC Chess Academy teaches ages 4–16 with named FIDE-certified instructors, a 3-tier curriculum, 1:4–1:6 small groups, and verified Hong Kong tournament results.",
       keywords: [
         "why choose ec chess academy",
         "kids chess classes hong kong",
         "chess hong kong",
-        "fide chess coach hong kong",
+        "fide national instructor hong kong",
         "chess lessons kowloon city",
         "chess classes yuen long",
         "chess classes shek mun",
       ],
       category: "Chess & Logic",
-      readTime: "8 min read",
+      readTime: "7 min read",
       sections: [
         {
           paragraphs: [
-            "Walk into almost any after-school activity centre in Hong Kong and you will hear the same pitch: chess makes children smarter, sharper, and more focused. The claim is popular because the underlying idea is sound—chess genuinely rewards patience, pattern recognition, and forward planning. Yet any parent who has watched a child sit through a generic hobby club knows the gap between promise and reality. When twenty students share a room with one instructor and play unguided games for an hour, they do not learn calculation; they simply repeat the same rushed mistakes faster.",
-            "Since 2010, EC Chess Academy HK has built its reputation on closing that gap. Across our campuses in Kowloon City, Yuen Long, and our Shek Mun teaching point in Sha Tin, our classes are designed around a single principle: children develop real strategic confidence when they are taught how to think, not just what move to play.",
+            "Parents in Hong Kong often hear the same promise about chess: it improves focus, patience, and logical thinking. The idea is sound, yet sitting a child in a large room to play unguided games rarely builds real calculation. Children only develop strategic confidence when an instructor teaches them how to scan the board, weigh candidate moves, and learn from mistakes.",
+            "Since 2010, EC Chess Academy HK has taught students aged 4–16 across Kowloon City, Yuen Long, and Shek Mun (Sha Tin) with a clear focus on structured thinking rather than guesswork.",
           ],
         },
         {
-          id: "fide-coaching",
-          heading:
-            "1. Learn From Active Masters & FIDE-Certified Educators—Not Hobbyists",
+          id: "coaches",
+          heading: "1. Named Coaches With Verified Credentials",
           paragraphs: [
-            "Teaching a seven-year-old and playing strong chess yourself are two very different skills. A great academy needs both. Led by Head Coach Herman Wong, EC Chess Academy brings together active Division A players, FIDE National Instructors (NI), FIDE National Arbiters (NA), and full-English international coaches such as Alexis Villanueva and Alikhan Nurgazy.",
-            "Why does FIDE certification matter to a parent whose child is just starting out? Because FIDE-trained instructors follow an internationally vetted pedagogical sequence. Instead of overwhelming a beginner with memorised grandmaster traps, they diagnose how a child currently scans the board, spot blind spots early, and build habits that hold up under real tournament pressure.",
+            "Playing strong chess and teaching young learners require different strengths. Our coaching team combines certified instruction with active competitive experience:",
+          ],
+          bullets: [
+            {
+              label: "Herman Wong (黃寶權) — Course Director & Head Coach",
+              detail:
+                "Holds the FIDE National Instructor (NI) coaching title and National Arbiter (NA) qualification (awarded by the national federation), with 10+ years of teaching experience and a former Hong Kong Division A Chinese Chess rating of 2280.",
+            },
+            {
+              label: "Gary Yuen (袁維堯) — Curriculum Consultant",
+              detail:
+                "Active Hong Kong Division A (top-tier local league) Chinese Chess player (rating 2102) with over 15 years of competitive experience.",
+            },
+            {
+              label: "Alexis Villanueva — Full-English International Chess Coach",
+              detail:
+                "Leads 100% English-medium chess classes and has previously coached school teams at Diocesan Girls' School (DGS), PLK Choi Kai Yau School (Primary), and Australian International School Hong Kong (AISHK).",
+            },
           ],
           callout: {
-            title: "Differentiated Learning in Every Classroom",
-            body: "No two students absorb patterns at the same speed. Our small-group format (1:4 to 1:6 teacher-to-student ratio) allows coaches to adjust puzzles, tempo, and feedback to each child in real time.",
+            title: "Small-Group Ratio (1:4 to 1:6)",
+            body: "Keeping classes to 4–6 students per coach allows instructors to spot individual blind spots—such as rushing moves or missing opponent threats—and adjust exercises in real time.",
           },
         },
         {
-          id: "comparison",
-          heading: "2. How EC Chess Academy Compares to Typical Hobby Clubs",
+          id: "checklist",
+          heading: "2. Six Questions to Ask Any Chess Academy in Hong Kong",
           paragraphs: [
-            "When evaluating kids chess classes in Hong Kong, the difference comes down to coaching accountability, class ratio, and whether every lesson builds toward a measurable skill. Here is how our structured model compares:",
+            "Rather than relying on marketing slogans, here are six practical questions parents can ask when comparing chess classes in Hong Kong, alongside how EC Chess Academy handles each one:",
           ],
           table: {
-            caption: "EC Chess Academy HK vs. Typical Chess Hobby Clubs",
-            headers: [
-              "Feature",
-              "Typical Hobby Club",
-              "EC Chess Academy HK",
-            ],
+            caption: "Parent Checklist: What to Ask Before Enrolling",
+            headers: ["Question to Ask", "How EC Chess Academy Approaches It"],
             rows: [
               [
-                "Instructor Credentials",
-                "General tutors or uncertified casual players",
-                "FIDE National Instructors (NI), Arbiters (NA) & Division A Masters",
+                "Who is actually teaching my child?",
+                "Led by FIDE National Instructor Herman Wong alongside school-team and Division A coaches.",
               ],
               [
-                "Class Ratio",
-                "Large groups (1:12 to 1:20+)",
-                "Small groups (1:4 to 1:6) for individual attention",
+                "How many students share one coach?",
+                "1:4 to 1:6 small-group classes so every student receives direct feedback.",
               ],
               [
-                "Curriculum",
-                "Ad-hoc puzzles + unguided free play",
-                "3-tier FIDE-standard progression (Beginner → Tactical → Elite)",
+                "How are beginners grouped?",
+                "Placed by age (4–16) and current familiarity after a trial assessment.",
               ],
               [
-                "Teaching Language",
-                "Usually single language only",
-                "Bilingual Cantonese / Mandarin & full-English coaching options",
+                "What language is used in class?",
+                "Bilingual Cantonese / Mandarin classes and full-English sessions are both available.",
               ],
               [
-                "Tournament Pathway",
-                "Rarely guided or structured",
-                "Full prep for HK Inter-School, Open & FIDE-rated events",
+                "Is there a clear path beyond casual play?",
+                "Our 3-tier curriculum moves from piece rules to tactics, game review, and competitions.",
               ],
               [
-                "Entry Assessment",
-                "Immediate placement by age only",
-                "Complimentary Free Trial & level assessment before placement",
+                "Can we try a class before committing?",
+                "Yes—new students can book a free trial class and level assessment.",
               ],
             ],
           },
         },
         {
           id: "curriculum",
-          heading: "3. A Three-Tier Curriculum With Clear Milestones",
+          heading: "3. Our 3-Tier Curriculum for Ages 4–16",
           paragraphs: [
-            "Parents often ask how they will know whether their child is actually progressing. Rather than treating chess as an endless loop of casual games, EC Chess Academy organises International Chess into three structured stages:",
+            "Our International Chess syllabus is organised into three progressive stages so parents can see what their child is working on at each step:",
           ],
           bullets: [
             {
-              label: "Level 01 — Beginner (The Pawn's Journey)",
+              label: "Beginner (Ages 4–6) — Rules, Movement & Board Habits",
               detail:
-                "Built for absolute beginners aged 3.5 and up. Students learn piece values, algebraic board notation, king safety, and foundational checkmates while building the patience to sit and check for threats before moving.",
+                "Young beginners start with board recognition, how each piece moves and captures, basic rules, king safety, and simple checkmates—building patience before touching a piece. Algebraic notation is introduced gradually once movement is secure.",
             },
             {
-              label: "Level 02 — Intermediate (Tactical Combat)",
+              label: "Intermediate (Ages 7–11) — Tactics & Guided Play",
               detail:
-                "Bridges casual play and competitive readiness. Children master core tactical motifs—forks, pins, skewers, and discovered attacks—alongside practical opening principles, pawn structures, and tournament clock management.",
+                "Covers opening principles, core tactical motifs (forks, pins, skewers), pawn structures, algebraic notation, and tournament clock management during guided practice games.",
             },
             {
-              label: "Level 03 — Advanced (Elite Mastery)",
+              label: "Advanced (Ages 12–16) — Strategy, Endgames & Competition Prep",
               detail:
-                "Grounded in FIDE tournament standards. Students study grandmaster game analysis, prophylactic thinking ('what is my opponent planning?'), complex endgames, and preparation for Hong Kong inter-school and FIDE-rated events.",
+                "Focuses on prophylactic thinking ('what is my opponent planning?'), post-game review, complex endgames, and preparation for Hong Kong inter-school and rated tournaments.",
             },
           ],
           table: {
-            caption: "Program Overview by Stage & Hong Kong Campus",
-            headers: [
-              "Level",
-              "Recommended Age",
-              "Core Focus",
-              "Format & Locations",
-            ],
+            caption: "EC Chess Academy Curriculum & Campuses (Ages 4–16)",
+            headers: ["Level", "Age Group", "Core Focus", "Locations"],
             rows: [
               [
                 "Beginner",
-                "Ages 3.5 – 7+",
-                "Piece values, king safety, basic checkmates & notation",
+                "4–6",
+                "Board recognition, piece movement, rules, king safety & basic checkmates",
                 "Kowloon City, Yuen Long, Shek Mun & Online",
               ],
               [
                 "Intermediate",
-                "Ages 7 – 12+",
-                "Tactical motifs, opening repertoire & clock management",
+                "7–11",
+                "Tactical motifs, notation, opening principles & clock management",
                 "Kowloon City, Yuen Long, Shek Mun & Online",
               ],
               [
                 "Advanced",
-                "Ages 9 – 16+",
-                "Prophylaxis, endgame mastery & FIDE Elo tournament prep",
+                "12–16",
+                "Prophylaxis, game review, endgames & competition preparation",
                 "Kowloon City, Yuen Long & Online",
               ],
             ],
@@ -200,177 +200,207 @@ export const FEATURED_ARTICLES: FeaturedArticle[] = [
         },
         {
           id: "habits",
-          heading: "4. Habits That Carry Beyond the 64 Squares",
+          heading: "4. Thinking Habits Beyond the Chessboard",
           paragraphs: [
-            "We never make exaggerated promises about exam grades. What we see every week in the classroom is something more grounded and lasting: children learning how to pause before reacting. In chess, touching a piece hastily costs a game. Over time, students internalise a three-step mental checklist—check opponent threats, compare candidate moves, and verify the consequence—before their hand ever leaves their lap.",
-            "Just as important is emotional resilience. Every young player blunders a queen sooner or later. With a calm coach guiding post-game review, students learn to treat mistakes as information rather than failure, shake hands respectfully after a tough round, and focus on the next position.",
+            "We do not make exaggerated claims about school exam scores. What we observe week after week is practical self-regulation: students learn to pause before moving, check opponent threats, compare two or three candidate moves, and accept losses calmly during post-game review.",
           ],
         },
         {
-          id: "tournaments",
-          heading: "5. A Proven Pathway to Hong Kong & FIDE Tournaments",
+          id: "results",
+          heading: "5. Verified Hong Kong Student Results",
           paragraphs: [
-            "For students who catch the competitive spark, structured practice quickly turns into measurable milestones. EC Chess Academy students regularly compete—and medal—across Hong Kong inter-school championships, DCD open events, TCA novice divisions, and FIDE-rated tournaments, with dedicated guidance from our arbiters and coaches on tournament etiquette, time control, and round-by-round preparation.",
+            "Students who wish to test their skills in competitions have gone on to earn podium finishes across local Hong Kong events, including:",
+          ],
+          bullets: [
+            {
+              label: "DCD Charity Chess Tournament — U14 1st Place",
+              detail:
+                "Ng Kwun Wang won 1st Place overall in the U14 division at the DCD Charity Tournament (a local Hong Kong open youth competition).",
+            },
+            {
+              label: "Hong Kong Inter-School Chess — Silver Medal (2nd Place)",
+              detail:
+                "Luo Xu Nan placed 2nd overall in his division at the Hong Kong Inter-School Championship.",
+            },
+            {
+              label: "TCA Novice U7 Individual — Bronze Medal (3rd Place)",
+              detail:
+                "Wong Ping Hei earned a 3rd-place podium finish in the U7 novice division of the TCA youth tournament series.",
+            },
+            {
+              label: "9th Yang's Cup HK Inter-School Go (Dec 2026) — Group B Champion",
+              detail:
+                "An EC Chess Academy Go student coached by Coach Yiu won 1st Place Champion in Youth Seedling Group B (20 December 2026).",
+            },
           ],
         },
         {
           id: "campuses",
-          heading: "6. Accessible Across Hong Kong—Plus Free Trial Assessments",
+          heading: "6. Three Hong Kong Locations & Online Classes",
           paragraphs: [
-            "Whether your family is based in Kowloon City (Smart-A, 348–352 Prince Edward Road West), Yuen Long (Room 218, Yuen Long Centre), or Sha Tin / Shek Mun (Phonics Lab Education, Kings Wing Plaza 2), or prefers interactive online lessons from home, every student starts the same way: with a complimentary free trial class and level assessment. Our coaches meet your child, gauge their current focus and board familiarity, and recommend the exact class level where they will feel both challenged and encouraged.",
+            "Families can attend in person at Kowloon City (Room B, 3/F, Smart-A, 348–352 Prince Edward Road West), Yuen Long (Room 218, Yuen Long Centre, 55 Sau Fu Street), or Shek Mun, Sha Tin (Phonics Lab Education, Flat B, 7/F, Kings Wing Plaza 2), or join interactive online sessions.",
           ],
         },
       ],
       faqs: [
         {
-          question: "What is the best age for my child to start chess at EC Chess Academy?",
+          question: "What is the best age to start chess at EC Chess Academy?",
           answer:
-            "We welcome students from age 3.5 up to teenagers (16+). Young beginners start with playful, structured board familiarity and focus-building, while older beginners move quickly into rules, tactics, and guided games.",
+            "Our programs are designed for students aged 4–16. Young beginners aged 4–6 start with piece movement, board recognition, and simple rules before moving on to notation and tactics.",
         },
         {
-          question: "Do you offer a free trial class before enrolling?",
+          question: "Do you offer a free trial class?",
           answer:
-            "Yes. New students can book a complimentary free trial class and level assessment at our Kowloon City, Yuen Long, or Shek Mun locations (or online), so our coaches can recommend the most suitable group.",
+            "Yes. New students can book a free trial class and level assessment so our coaches can place them in the right group.",
         },
         {
           question: "Are classes taught in English or Cantonese?",
           answer:
-            "We offer both! Parents can choose Cantonese/bilingual classes or full-English sessions led by our international FIDE-certified coaches.",
+            "Both are available. Families can choose Cantonese/bilingual classes or full-English sessions.",
         },
         {
-          question: "Do students need any prior experience or their own chess set?",
+          question: "Do beginners need to bring their own chess set?",
           answer:
-            "No prior experience is needed for our Beginner track, and all chess boards, pieces, and teaching materials are provided in the classroom.",
+            "No. All chess boards, pieces, and learning materials are provided in class.",
         },
       ],
       content:
-        "Since 2010, EC Chess Academy HK has helped Hong Kong students build genuine focus, tactical calculation, and tournament composure through FIDE-certified coaching, a clear three-tier curriculum, and small-group classes across Kowloon City, Yuen Long, and Shek Mun.",
+        "Since 2010, EC Chess Academy HK has taught students aged 4–16 across Kowloon City, Yuen Long, and Shek Mun with named FIDE-certified instructors, 1:4–1:6 small groups, and a 3-tier curriculum.",
     },
     zh: {
       title:
-        "為什麼選擇 EC 卓思棋院？從 FIDE 國際標準看香港兒童棋藝培訓的真正關鍵",
+        "為什麼選擇 EC 卓思棋院？香港家長挑選兒童國際象棋班的 6 個關鍵",
       seoTitle:
-        "為什麼選擇 EC 卓思棋院 | 香港兒童國際象棋班及 FIDE 認證教練",
+        "為什麼選擇 EC 卓思棋院 | 香港兒童國際象棋班（4–16歲）",
       excerpt:
-        "市面上不少棋藝班只教棋子走法便讓學生自由對弈。本文以表格對比一般興趣班與 EC 卓思棋院在 FIDE 認證師資、1:4–1:6 小班教學及三級課程上的分別，助家長為孩子揀選真正合適的香港棋院。",
+        "為 4–16 歲孩子挑選香港國際象棋班？了解 EC 卓思棋院具名認證教練團隊、1:4–1:6 小班教學、三級進階課程及香港本地賽事成績。",
       keywords: [
         "為什麼選擇卓思棋院",
         "香港國際象棋班",
         "兒童國際象棋課程",
-        "FIDE 認證教練",
+        "FIDE 國家級訓練員",
         "九龍城棋院",
         "元朗棋院",
         "沙田石門棋藝班",
         "免費試堂",
       ],
       category: "棋藝與邏輯",
-      readTime: "8 分鐘閱讀",
+      readTime: "7 分鐘閱讀",
       sections: [
         {
           paragraphs: [
-            "在香港，幾乎每間課外活動中心都會告訴家長：學國際象棋可以提升專注力與邏輯思維。這句話本身沒有錯，但許多家長陪孩子上過一般興趣班後都會發現一個落差——如果一間課室有二十名學生、只有一位導師，每堂課只是隨意對弈一小時，孩子學到的往往不是深度思考，而是重複犯下同樣的倉卒錯誤。",
-            "自 2010 年起，EC 卓思棋院（香港）一直致力縮窄這個落差。無論是在九龍城、元朗分校，還是沙田石門教學點，我們的核心理念始終如一：真正的棋藝教育，不是叫孩子背誦幾步開局，而是系統化地訓練他們「如何思考」。",
+            "在香港，不少課外活動中心都以「學棋提升專注力」作招徠。下棋確實能鍛煉耐性與思考，但若把十多名孩子放進大班自由對弈，往往只會重複倉卒犯錯。真正有效的訓練，在於教練是否懂得引導孩子觀察全局、比較可行着法，並在對局後一起檢討原因。",
+            "自 2010 年起，EC 卓思棋院（香港）於九龍城、元朗及沙田石門為 4–16 歲兒童及青少年提供有系統的棋藝教學，重點培養思考習慣而非死背棋譜。",
           ],
         },
         {
-          id: "fide-coaching",
-          heading:
-            "一、現役甲組棋手與 FIDE 認證導師團隊，懂下棋更懂教小朋友",
+          id: "coaches",
+          heading: "一、具名師資團隊與實戰資歷",
           paragraphs: [
-            "自己棋力高強，與懂得引導 4 至 16 歲孩子思考，是兩項截然不同的專業。由總教練黃寶權（Herman Wong）帶領，EC 卓思棋院匯聚了現役香港甲組棋手、國際棋聯（FIDE）國家級訓練員（NI）、國家級裁判（NA），以及全英語外籍導師團隊（包括 Alexis Villanueva、Alikhan Nurgazy 等）。",
-            "為什麼 FIDE 認證對初學兒童同樣重要？因為受過國際標準教學培訓的教練，不會用艱深的大師定式去嚇怕初學者，而是懂得觀察孩子掃描棋盤的習慣，及早糾正「只顧自己進攻、忽略對手威脅」的盲點。",
+            "自己棋力高與懂得教導小童是兩回事，好的棋院需要兩者兼備。本院核心教練資歷如下：",
+          ],
+          bullets: [
+            {
+              label: "黃寶權（Herman Wong）— 課程總監／主教練",
+              detail:
+                "持有國際棋聯國家級訓練員（FIDE National Instructor, NI）頭銜及國家級裁判（NA，由所屬棋會／總會頒授）資格，具逾十年教學經驗，曾為香港中國象棋甲組（香港本地最高組別聯賽）棋手（等級分 2280）。",
+            },
+            {
+              label: "袁維堯（Gary Yuen）— 課程顧問",
+              detail:
+                "現役香港中國象棋甲組棋手（等級分 2102），擁有逾十五年比賽經驗。",
+            },
+            {
+              label: "Alexis Villanueva — 全英語外籍教練",
+              detail:
+                "主理全英語國際象棋課堂，曾任拔萃女書院（DGS）、保良局蔡繼有學校（小學部）及澳洲國際學校（AISHK）棋隊教練。",
+            },
           ],
           callout: {
-            title: "小班差異化教學（1:4 – 1:6）",
-            body: "每位孩子的思考節奏都不同。我們堅持 1:4 至 1:6 小班比例，讓教練能根據學員的即時反應調整題目難度與講解節奏，確保每位學生都跟得上、有進步。",
+            title: "1:4 – 1:6 小班師生比例",
+            body: "每班控制於 4 至 6 名學生，讓教練能即時留意每位孩子的思考盲點（例如未看對手威脅便急於落子），並按進度調整練習。",
           },
         },
         {
-          id: "comparison",
-          heading: "二、EC 卓思棋院 vs. 一般棋藝興趣班：家長必看對比表",
+          id: "checklist",
+          heading: "二、挑選香港國際象棋班前必問的 6 個問題",
           paragraphs: [
-            "為孩子選擇香港國際象棋班時，關鍵往往在於師資認證、師生比例以及課程是否具備清晰的晉升階梯。以下是本院教學模式與一般興趣班的實際分別：",
+            "與其單憑宣傳語句作決定，家長不妨用以下六個實際問題檢視任何一間棋藝班，並參考 EC 卓思棋院的具體做法：",
           ],
           table: {
-            caption: "EC 卓思棋院與一般興趣班教學對比",
-            headers: ["比較項目", "一般棋藝興趣班", "EC 卓思棋院（香港）"],
+            caption: "家長選班清單：報讀前必問問題",
+            headers: ["家長應詢問的問題", "EC 卓思棋院的做法"],
             rows: [
               [
-                "導師資歷",
-                "普通興趣導師或業餘棋手",
-                "FIDE 國家級訓練員 (NI)、國家級裁判 (NA) 及甲組大師",
+                "實際授課導師具備什麼資歷？",
+                "由 FIDE 國家級訓練員黃寶權領軍，配以校隊教練及甲組棋手。",
               ],
               [
-                "師生比例",
-                "大班教學（1:12 至 1:20 以上）",
-                "小班教學（1:4 至 1:6），個別跟進每位學員",
+                "每班師生比例是多少？",
+                "維持 1:4 至 1:6 小班教學，確保每位學生獲得個別指導。",
               ],
               [
-                "課程架構",
-                "零散棋題加上自由對弈",
-                "FIDE 標準三級進階體系（入門 → 戰術 → 精英）",
+                "初學者如何按程度分班？",
+                "按 4–16 歲年齡組別及試堂評估結果編排合適班別。",
               ],
               [
-                "授課語言",
-                "通常僅設單一語言",
-                "提供廣東話／雙語及全英語外籍教練班別",
+                "課堂採用什麼語言授課？",
+                "設廣東話／雙語課堂及外籍導師全英語班別。",
               ],
               [
-                "賽事支援",
-                "較少系統化比賽指導",
-                "涵蓋全港校際賽、公開賽及 FIDE 等級分賽事備戰",
+                "除了自由對弈外，有系統課程嗎？",
+                "設本院三級進階課程，由走法規則銜接至戰術、覆盤及比賽訓練。",
               ],
               [
-                "入學安排",
-                "只按年齡直接編班",
-                "提供免費試堂及棋力評估，按實際程度分班",
+                "報讀前可以先試堂嗎？",
+                "可以，新生可預約免費試堂及棋力評估。",
               ],
             ],
           },
         },
         {
           id: "curriculum",
-          heading: "三、清晰的三級進階體系，看得見每一步成長",
+          heading: "三、本院三級進階課程（適合 4–16 歲）",
           paragraphs: [
-            "家長最常問的問題之一是：「我怎樣知道孩子真的有進步？」EC 卓思棋院將國際象棋課程劃分為三個清晰的階段，確保學員每一步都有明確目標：",
+            "我們將國際象棋課程分為三個清晰階段，讓家長清楚看到孩子每個時期的學習重點：",
           ],
           bullets: [
             {
-              label: "級別 01 — 入門階段（兵卒起步）",
+              label: "入門班（4–6 歲）— 認識棋盤、棋子走法與基本規則",
               detail:
-                "適合 3.5 歲或以上零基礎學員。重點掌握棋子價值、棋譜記譜、王的安全及基本將殺技巧，同時建立「落子前先觀察」的耐性。",
+                "專為零基礎幼兒而設，先學習棋子名稱與走法、吃子規則、王的安全及基本將殺，培養「想清楚再落子」的耐性；棋譜記譜會在孩子熟習走法後再逐步引入。",
             },
             {
-              label: "級別 02 — 中級階段（戰術對弈）",
+              label: "中級戰術班（7–11 歲）— 戰術組合與指導實戰",
               detail:
-                "從興趣銜接至實戰競技。學員將系統學習雙重攻擊（Fork）、牽制（Pin）、串打（Skewer）及閃擊等核心戰術，並掌握開局原則、兵形結構與比賽計時鐘運用。",
+                "學習開局原則、核心戰術（雙重攻擊、牽制、串打）、兵形概念、棋譜記譜及比賽計時鐘運用。",
             },
             {
-              label: "級別 03 — 高級階段（精英精進）",
+              label: "高級精英班（12–16 歲）— 局面策略、殘局與賽事備戰",
               detail:
-                "全面接軌 FIDE 國際標準。深入研習大師對局複盤、預防性思維（Prophylaxis，即預判對手意圖）、複雜殘局技巧，並針對全港學界賽及 FIDE 等級分賽事進行備戰。",
+                "深化預防性思維（預判對手計劃）、賽後覆盤、複雜殘局技巧及全港學界與等級分賽事備戰。",
             },
           ],
           table: {
-            caption: "各級課程內容與香港上課地點一覽",
-            headers: ["課程級別", "建議年齡", "核心訓練重點", "上課地點及模式"],
+            caption: "各級課程重點與上課地點一覽",
+            headers: ["課程級別", "年齡組別", "核心學習內容", "上課地點及模式"],
             rows: [
               [
                 "入門班",
-                "3.5 – 7 歲以上",
-                "棋子價值、王的安全、基本將殺及記譜",
+                "4–6 歲",
+                "認識棋盤、棋子走法與規則、王的安全及基本將殺",
                 "九龍城、元朗、沙田石門及線上課堂",
               ],
               [
                 "中級戰術班",
-                "7 – 12 歲以上",
-                "戰術組合、開局體系及計時鐘時間管理",
+                "7–11 歲",
+                "戰術主題、棋譜記譜、開局原則及時間管理",
                 "九龍城、元朗、沙田石門及線上課堂",
               ],
               [
                 "高級精英班",
-                "9 – 16 歲以上",
-                "預防性思維、複雜殘局及 FIDE 等級分備戰",
+                "12–16 歲",
+                "預防性思維、對局覆盤、殘局技巧及比賽備戰",
                 "九龍城、元朗及線上課堂",
               ],
             ],
@@ -378,51 +408,72 @@ export const FEATURED_ARTICLES: FeaturedArticle[] = [
         },
         {
           id: "habits",
-          heading: "四、從 64 格棋盤帶到日常生活的好習慣",
+          heading: "四、從棋盤延伸至日常的思考習慣",
           paragraphs: [
-            "我們從不作誇張的學業成績保證，但每週在課室裡最真實的改變，是孩子學會了「三思而後行」。在棋盤上，衝動摸子往往意味著失子或輸棋；經過訓練，學員會逐漸養成一套內在檢查程序——先看對手威脅、比較兩三個候選着法、再確認後續變化，最後才落子。",
-            "同樣寶貴的是面對失誤的抗逆力。沒有棋手不曾走錯棋，在教練冷靜的覆盤引導下，孩子學會把失誤當成修正策略的線索，輸棋後仍能有禮貌地與對手握手，專注準備下一盤。",
+            "我們不作誇張的學業分數保證；在課堂上最明顯的轉變，是孩子學會先停一停、看清對手威脅、比較兩三個可行選擇，並在覆盤時把失誤視為改進的線索，從容面對輸贏。",
           ],
         },
         {
-          id: "tournaments",
-          heading: "五、清晰的香港及國際賽事晉升路徑",
+          id: "results",
+          heading: "五、香港本地賽事實績舉隅",
           paragraphs: [
-            "當孩子對對弈產生濃厚興趣，系統化的訓練很快會轉化為賽場上的自信。EC 卓思棋院的學員經常在全港校際賽、DCD 公開賽、TCA 新手組及各類公開錦標賽中奪得佳績；同時由具備 FIDE 裁判資格的導師親自教授賽場禮儀、時間分配與臨場心態調整，讓孩子首次參賽也能從容應對。",
+            "有志參加比賽的學員，在系統訓練後於多項香港本地賽事取得實質成績：",
+          ],
+          bullets: [
+            {
+              label: "DCD 慈善國際象棋公開賽 — U14 組全場冠軍",
+              detail:
+                "本院學員吳冠宏於香港 DCD 慈善公開賽（本地青少年公開賽事）奪得 U14 組冠軍。",
+            },
+            {
+              label: "全港校際國際象棋錦標賽 — 亞軍（銀牌）",
+              detail:
+                "本院學員駱栩南於全港校際賽歷經多輪對局奪得亞軍。",
+            },
+            {
+              label: "TCA 新手組個人賽 — U7 組季軍（銅牌）",
+              detail:
+                "本院學員黃秉禧於本地青少年新手賽事系列 TCA U7 組別奪得季軍。",
+            },
+            {
+              label: "第九屆楊士海盃全港學界圍棋大賽（2026年12月）— 青苗B組冠軍",
+              detail:
+                "由本院姚 Sir 指導的圍棋學員於 2026 年 12 月 20 日舉行的全港學界圍棋大賽勇奪青苗B組冠軍。",
+            },
           ],
         },
         {
           id: "campuses",
-          heading: "六、港九新界便利校區，歡迎預約免費試堂及評估",
+          heading: "六、三個香港實體上課點及線上課堂",
           paragraphs: [
-            "無論您居住在九龍城（太子道西 348–352 號 Smart-A 3/B 室）、元朗（元朗中心 218 室）、沙田石門（京瑞廣場 2 期 Phonics Lab 教學點），或是希望安排互動線上課程，每位新生都可以先預約「免費試堂及棋力評估」。教練會先了解孩子的年齡、專注習慣及現有程度，再為您推薦最合適的班別，讓孩子在充滿鼓勵與挑戰的環境中踏出第一步。",
+            "家長可按居住地區選擇九龍城分校（太子道西 348–352 號薈學坊 Smart-A 3 樓 B 室）、元朗分校（壽富街 55 號元朗中心 218 室）、沙田石門教學點（京瑞廣場 2 期 7 樓 B 室英研教育 Phonics Lab），或安排線上課堂。",
           ],
         },
       ],
       faqs: [
         {
-          question: "小朋友幾多歲適合開始在 EC 卓思棋院學習國際象棋？",
+          question: "小朋友幾歲適合開始在 EC 卓思棋院學習國際象棋？",
           answer:
-            "我們歡迎 3.5 歲至 16 歲以上的兒童及青少年報讀。幼兒初學者會從趣味棋盤認知及專注力訓練起步，年紀較大的初學者則會按節奏循序學習規則、戰術與對弈。",
+            "本院課程適合 4–16 歲兒童及青少年。4–6 歲幼兒初學者會先從棋盤認知、棋子走法及基本規則起步，熟習後才逐步學習記譜與戰術。",
         },
         {
           question: "報讀前可以預約免費試堂嗎？",
           answer:
-            "可以。新生可預約九龍城、元朗或沙田石門（或線上）的免費試堂及棋力評估，讓教練根據孩子的程度推薦最合適的班別。",
+            "可以。新生可預約免費試堂及程度評估，由教練安排最適合的班別。",
         },
         {
           question: "課堂以廣東話還是英語授課？",
           answer:
-            "兩者均有提供。家長可按需要選擇廣東話／雙語課堂，或由外籍 FIDE 認證導師執教的全英語班別。",
+            "兩者均有提供，家長可選擇廣東話／雙語課堂或全英語班別。",
         },
         {
           question: "零基礎學員需要自備棋盤或棋具嗎？",
           answer:
-            "不需要。入門班歡迎完全零基礎的孩子報讀，課堂及試堂所需的所有棋盤、棋子及教材均由本院提供。",
+            "不需要，課堂及試堂所需的棋盤、棋子與教材均由本院提供。",
         },
       ],
       content:
-        "自 2010 年起，EC 卓思棋院（香港）致力透過 FIDE 認證師資、三級進階課程及小班教學，於九龍城、元朗及沙田石門為香港兒童提供專業國際象棋培訓，歡迎預約免費試堂。",
+        "自 2010 年起，EC 卓思棋院（香港）為 4–16 歲學員提供具名認證師資、1:4–1:6 小班教學及三級進階課程，設九龍城、元朗及沙田石門上課點。",
     },
   },
 ];
