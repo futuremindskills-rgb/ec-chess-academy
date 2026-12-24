@@ -32,17 +32,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Built-in featured blog articles
   FEATURED_ARTICLES.forEach((article) => {
+    const encodedSlug = encodeURIComponent(article.slug);
     for (const locale of site.locales) {
       entries.push({
-        url: `${baseUrl}/${locale}/blog/${article.slug}`,
+        url: `${baseUrl}/${locale}/blog/${encodedSlug}`,
         lastModified: new Date(article.date),
         changeFrequency: "weekly",
         priority: 0.8,
         alternates: {
           languages: {
-            [site.hreflang.en]: `${baseUrl}/en/blog/${article.slug}`,
-            [site.hreflang.zh]: `${baseUrl}/zh/blog/${article.slug}`,
-            "x-default": `${baseUrl}/en/blog/${article.slug}`,
+            [site.hreflang.en]: `${baseUrl}/en/blog/${encodedSlug}`,
+            [site.hreflang.zh]: `${baseUrl}/zh/blog/${encodedSlug}`,
+            "x-default": `${baseUrl}/en/blog/${encodedSlug}`,
           },
         },
       });

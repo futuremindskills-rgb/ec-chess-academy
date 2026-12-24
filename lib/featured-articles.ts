@@ -11,6 +11,7 @@ export interface ArticleSection {
 export interface FeaturedArticle {
   id: string;
   slug: string;
+  legacySlug?: string;
   featured: boolean;
   date: string;
   image: string;
@@ -35,7 +36,8 @@ export interface FeaturedArticle {
 export const FEATURED_ARTICLES: FeaturedArticle[] = [
   {
     id: "featured-why-choose-ec-chess",
-    slug: "why-choose-ec-chess-academy",
+    slug: "為什麼選擇卓思棋院-香港兒童國際象棋培訓",
+    legacySlug: "why-choose-ec-chess-academy",
     featured: true,
     date: "2026-12-24T09:00:00.000Z",
     image: "/why-choose-ec-chess.jpg",
@@ -183,5 +185,5 @@ export const FEATURED_ARTICLES: FeaturedArticle[] = [
 ];
 
 export function getFeaturedArticleBySlug(slug: string): FeaturedArticle | undefined {
-  return FEATURED_ARTICLES.find((a) => a.slug === slug);
+  return FEATURED_ARTICLES.find((a) => a.slug === slug || a.legacySlug === slug);
 }
