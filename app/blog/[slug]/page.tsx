@@ -1,5 +1,6 @@
 import { getBlogPosts } from "@/app/actions/adminActions";
-import { getFeaturedArticleBySlug, FEATURED_ARTICLES, ArticleSection } from "@/lib/featured-articles";
+import { getFeaturedArticleBySlug, FEATURED_ARTICLES, ArticleSection, ArticleFaq } from "@/lib/featured-articles";
+import { SEO_CONFIG } from "@/config/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { 
@@ -40,14 +41,50 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale = "en";
     }
     const loc = locale === "zh" ? featured.zh : featured.en;
+    const site = SEO_CONFIG.site;
+    const encodedSlug = encodeURIComponent(featured.slug);
+    const canonicalPath = `/${locale === "zh" ? "zh" : "en"}/blog/${encodedSlug}`;
+
     return {
-      title: `${loc.title} | EC Chess Academy HK`,
+      metadataBase: new URL(site.baseUrl),
+      title: { absolute: loc.seoTitle },
       description: loc.excerpt,
+      keywords: loc.keywords,
+      authors: [{ name: "Herman Wong", url: site.baseUrl }],
+      alternates: {
+        canonical: canonicalPath,
+        languages: {
+          [site.hreflang.en]: `/en/blog/${encodedSlug}`,
+          [site.hreflang.zh]: `/zh/blog/${encodedSlug}`,
+          "x-default": `/en/blog/${encodedSlug}`,
+        },
+      },
       openGraph: {
         title: loc.title,
         description: loc.excerpt,
+        url: `${site.baseUrl}${canonicalPath}`,
+        siteName: locale === "zh" ? site.nameZh : site.name,
+        locale: site.ogLocale[locale === "zh" ? "zh" : "en"],
         images: [{ url: featured.image, width: 1200, height: 675, alt: loc.title }],
         type: "article",
+        publishedTime: featured.date,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: loc.title,
+        description: loc.excerpt,
+        images: [featured.image],
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
       },
     };
   }
@@ -78,6 +115,7 @@ export default async function BlogDetailPage({ params }: Props) {
 
   let post: any = null;
   let sections: ArticleSection[] | null = null;
+  let faqs: ArticleFaq[] | null = null;
 
   if (featured) {
     const loc = isZh ? featured.zh : featured.en;
@@ -92,6 +130,7 @@ export default async function BlogDetailPage({ params }: Props) {
       content: loc.content,
     };
     sections = loc.sections;
+    faqs = loc.faqs;
   } else {
     post = posts.find((p: any) => p.slug === decodedSlug || p.slug === params.slug);
   }
@@ -108,8 +147,93 @@ export default async function BlogDetailPage({ params }: Props) {
     ...posts.filter((p: any) => p.slug !== post.slug),
   ].slice(0, 3);
 
+  const encodedSlug = encodeURIComponent(post.slug);
+  const articleUrl = `${SEO_CONFIG.site.baseUrl}/${isZh ? "zh" : "en"}/blog/${encodedSlug}`;
+
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt || post.title,
+    image: post.image.startsWith("http")
+      ? post.image
+      : `${SEO_CONFIG.site.baseUrl}${post.image}`,
+    datePublished: new Date(post.date).toISOString(),
+    dateModified: new Date(post.date).toISOString(),
+    inLanguage: isZh ? "zh-Hant-HK" : "en-HK",
+    mainEntityOfPage: articleUrl,
+    author: {
+      "@type": "Person",
+      name: "Herman Wong",
+      jobTitle: isZh ? "總教練" : "Head Coach",
+    },
+    publisher: {
+      "@type": "EducationalOrganization",
+      name: isZh ? SEO_CONFIG.site.nameZh : SEO_CONFIG.site.name,
+      logo: {
+        "@type": "ImageObject",
+        url: SEO_CONFIG.site.logoUrl,
+      },
+    },
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: isZh ? "首頁" : "Home",
+        item: `${SEO_CONFIG.site.baseUrl}/${isZh ? "zh" : "en"}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: isZh ? "網誌" : "Blog",
+        item: `${SEO_CONFIG.site.baseUrl}/${isZh ? "zh" : "en"}/blog`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: post.title,
+        item: articleUrl,
+      },
+    ],
+  };
+
+  const faqJsonLd =
+    faqs && faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: f.answer,
+            },
+          })),
+        }
+      : null;
+
   return (
     <main className="bg-white min-h-screen pb-20 selection:bg-teal-100">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
       {/* --- READING PROGRESS BAR (Optional CSS) --- */}
       <div className="fixed top-0 left-0 w-full h-1 z-50 bg-slate-100">
         <div className="h-full bg-teal-500 w-0 transition-all duration-150" id="progress-bar"></div>
@@ -195,8 +319,34 @@ export default async function BlogDetailPage({ params }: Props) {
                 ">
                   {sections ? (
                     <div className="space-y-8">
+                      {/* Table of Contents */}
+                      {sections.some((s) => s.heading && s.id) && (
+                        <nav
+                          aria-label={isZh ? "文章目錄" : "Table of Contents"}
+                          className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 mb-8"
+                        >
+                          <p className="text-xs font-extrabold uppercase tracking-widest text-teal-600 mb-3 m-0">
+                            {isZh ? "文章重點導覽" : "In This Guide"}
+                          </p>
+                          <ul className="space-y-2 list-none p-0 m-0">
+                            {sections
+                              .filter((s) => s.heading && s.id)
+                              .map((s) => (
+                                <li key={s.id} className="m-0 p-0">
+                                  <a
+                                    href={`#${s.id}`}
+                                    className="text-sm md:text-base font-semibold text-slate-700 hover:text-teal-600 transition-colors no-underline"
+                                  >
+                                    {s.heading}
+                                  </a>
+                                </li>
+                              ))}
+                          </ul>
+                        </nav>
+                      )}
+
                       {sections.map((sec, idx) => (
-                        <section key={idx} className="space-y-4">
+                        <section key={idx} id={sec.id} className="space-y-4 scroll-mt-28">
                           {sec.heading && (
                             <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight pt-4 border-t border-slate-100 first:border-t-0 first:pt-0">
                               {sec.heading}
@@ -207,6 +357,49 @@ export default async function BlogDetailPage({ params }: Props) {
                               {para}
                             </p>
                           ))}
+                          {sec.table && (
+                            <div className="my-6 overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+                              <table className="w-full text-left border-collapse m-0 text-sm md:text-base">
+                                {sec.table.caption && (
+                                  <caption className="px-5 py-3 bg-slate-900 text-white font-bold text-xs md:text-sm uppercase tracking-wider text-left">
+                                    {sec.table.caption}
+                                  </caption>
+                                )}
+                                <thead>
+                                  <tr className="bg-slate-100 border-b border-slate-200">
+                                    {sec.table.headers.map((header, hIdx) => (
+                                      <th
+                                        key={hIdx}
+                                        className="px-4 md:px-5 py-3.5 font-extrabold text-slate-900 text-xs md:text-sm uppercase tracking-wider"
+                                      >
+                                        {header}
+                                      </th>
+                                    ))}
+                                  </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-200 bg-white">
+                                  {sec.table.rows.map((row, rIdx) => (
+                                    <tr key={rIdx} className="hover:bg-slate-50/80 transition-colors">
+                                      {row.map((cell, cIdx) => (
+                                        <td
+                                          key={cIdx}
+                                          className={`px-4 md:px-5 py-3.5 align-top ${
+                                            cIdx === 0
+                                              ? "font-bold text-slate-900"
+                                              : cIdx === row.length - 1
+                                              ? "font-semibold text-teal-800 bg-teal-50/30"
+                                              : "text-slate-600"
+                                          }`}
+                                        >
+                                          {cell}
+                                        </td>
+                                      ))}
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                          )}
                           {sec.bullets && (
                             <div className="grid gap-4 my-6">
                               {sec.bullets.map((b, bIdx) => (
@@ -237,6 +430,30 @@ export default async function BlogDetailPage({ params }: Props) {
                         </section>
                       ))}
 
+                      {/* FAQ Section */}
+                      {faqs && faqs.length > 0 && (
+                        <section className="pt-8 border-t border-slate-200 space-y-5">
+                          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight m-0">
+                            {isZh ? "常見問題 FAQ" : "Frequently Asked Questions"}
+                          </h2>
+                          <div className="space-y-4">
+                            {faqs.map((f, fIdx) => (
+                              <div
+                                key={fIdx}
+                                className="p-5 md:p-6 rounded-2xl bg-slate-50 border border-slate-200/80"
+                              >
+                                <h3 className="font-extrabold text-slate-900 text-base md:text-lg mb-2 mt-0">
+                                  {f.question}
+                                </h3>
+                                <p className="text-slate-600 text-sm md:text-base leading-relaxed m-0">
+                                  {f.answer}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        </section>
+                      )}
+
                       <div className="mt-10 p-7 md:p-8 rounded-3xl bg-[#1e1b4b] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                         <div>
                           <p className="text-xs font-extrabold uppercase tracking-widest text-orange-400 mb-1">
@@ -247,6 +464,14 @@ export default async function BlogDetailPage({ params }: Props) {
                               ? "想親身體驗 EC 卓思棋院的 FIDE 標準教學？"
                               : "Ready to experience FIDE-standard coaching first-hand?"}
                           </p>
+                          <div className="flex flex-wrap gap-4 mt-3 text-xs font-bold">
+                            <Link href="/international-chess" className="text-teal-300 hover:text-white underline">
+                              {isZh ? "查看國際象棋課程詳情" : "Explore International Chess"}
+                            </Link>
+                            <Link href="/courses" className="text-teal-300 hover:text-white underline">
+                              {isZh ? "瀏覽全部棋藝課程" : "View All Courses"}
+                            </Link>
+                          </div>
                         </div>
                         <Link
                           href="/contact"
