@@ -225,7 +225,12 @@ export async function editBlogPost(id: number, formData: FormData) {
 }
 
 export async function getBlogPosts() {
-  return await prisma.blogPost.findMany({ orderBy: { date: 'desc' } })
+  try {
+    return await prisma.blogPost.findMany({ orderBy: { date: 'desc' } })
+  } catch (error) {
+    console.error("Error fetching blog posts:", error);
+    return [];
+  }
 }
 
 export async function deleteBlogPost(id: number) {
