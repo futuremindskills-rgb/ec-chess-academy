@@ -219,7 +219,7 @@ export default async function BlogDetailPage({ params }: Props) {
       : null;
 
   return (
-    <main className="bg-white min-h-screen pb-20 selection:bg-teal-100">
+    <main className="bg-white min-h-screen pb-16 md:pb-20 selection:bg-teal-100 overflow-x-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -240,7 +240,7 @@ export default async function BlogDetailPage({ params }: Props) {
       </div>
 
       {/* --- HERO SECTION --- */}
-      <section className="relative pt-32 pb-20 bg-[#0f172a] overflow-hidden">
+      <section className="relative pt-24 pb-14 sm:pt-28 sm:pb-20 bg-[#0f172a] overflow-hidden">
         <div className="absolute inset-0 opacity-20" 
              style={{ backgroundImage: 'radial-gradient(#2dd4bf 0.5px, transparent 0.5px)', backgroundSize: '24px 24px' }}>
         </div>
@@ -259,11 +259,11 @@ export default async function BlogDetailPage({ params }: Props) {
                {post.category || (isZh ? "棋藝教育" : "Chess Education")}
             </span>
 
-            <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-8 tracking-tight leading-[1.2] lg:leading-[1.1]">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 sm:mb-8 tracking-tight leading-[1.2] lg:leading-[1.1]">
               {post.title}
             </h1>
 
-            <div className="flex flex-wrap items-center gap-8 text-slate-300">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-8 text-slate-300">
                <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-full border-2 border-teal-500/30 p-0.5 overflow-hidden">
                     <img src="/herman.jpg" className="w-full h-full rounded-full object-cover" alt={isZh ? "總教練 Herman Wong" : "Head Coach Herman Wong"} />
@@ -297,19 +297,19 @@ export default async function BlogDetailPage({ params }: Props) {
       </section>
 
       {/* --- CONTENT SECTION --- */}
-      <div className="container mx-auto px-6 -mt-12 relative z-20">
-        <div className="flex flex-col lg:flex-row gap-16">
+      <div className="container mx-auto px-3 sm:px-6 -mt-8 sm:-mt-12 relative z-20">
+        <div className="flex flex-col lg:flex-row gap-10 lg:gap-16">
           
           {/* Main Article Column */}
-          <div className="flex-1">
-            <div className="bg-white rounded-[2.5rem] shadow-xl shadow-slate-200/60 overflow-hidden border border-slate-100">
+          <div className="flex-1 min-w-0">
+            <div className="bg-white rounded-3xl md:rounded-[2.5rem] shadow-xl shadow-slate-200/60 overflow-hidden border border-slate-100">
               <img
                 src={post.image}
                 alt={post.title}
-                className="w-full h-[300px] md:h-[550px] object-cover"
+                className="w-full aspect-video md:aspect-auto md:h-[520px] object-cover"
               />
               
-              <div className="px-6 md:px-16 py-12 md:py-20">
+              <div className="px-4 sm:px-8 md:px-14 py-8 sm:py-12 md:py-16">
                 <article className="prose prose-lg prose-slate max-w-none 
                   prose-headings:text-slate-900 prose-headings:font-bold
                   prose-p:text-slate-600 prose-p:leading-loose prose-p:mb-6
@@ -348,56 +348,93 @@ export default async function BlogDetailPage({ params }: Props) {
                       {sections.map((sec, idx) => (
                         <section key={idx} id={sec.id} className="space-y-4 scroll-mt-28">
                           {sec.heading && (
-                            <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight pt-4 border-t border-slate-100 first:border-t-0 first:pt-0">
+                            <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight pt-4 border-t border-slate-100 first:border-t-0 first:pt-0">
                               {sec.heading}
                             </h2>
                           )}
                           {sec.paragraphs?.map((para, pIdx) => (
-                            <p key={pIdx} className="text-slate-600 text-base md:text-lg leading-[1.85]">
+                            <p key={pIdx} className="text-slate-600 text-[15px] sm:text-base md:text-lg leading-[1.8]">
                               {para}
                             </p>
                           ))}
                           {sec.table && (
-                            <div className="my-6 overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
-                              <table className="w-full text-left border-collapse m-0 text-sm md:text-base">
-                                {sec.table.caption && (
-                                  <caption className="px-5 py-3 bg-slate-900 text-white font-bold text-xs md:text-sm uppercase tracking-wider text-left">
-                                    {sec.table.caption}
-                                  </caption>
-                                )}
-                                <thead>
-                                  <tr className="bg-slate-100 border-b border-slate-200">
-                                    {sec.table.headers.map((header, hIdx) => (
-                                      <th
-                                        key={hIdx}
-                                        className="px-4 md:px-5 py-3.5 font-extrabold text-slate-900 text-xs md:text-sm uppercase tracking-wider"
-                                      >
-                                        {header}
-                                      </th>
+                            <div className="my-6">
+                              {/* Desktop Table */}
+                              <div className="hidden sm:block overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+                                <table className="w-full text-left border-collapse m-0 text-sm md:text-base">
+                                  {sec.table.caption && (
+                                    <caption className="px-5 py-3 bg-slate-900 text-white font-bold text-xs md:text-sm uppercase tracking-wider text-left">
+                                      {sec.table.caption}
+                                    </caption>
+                                  )}
+                                  <thead>
+                                    <tr className="bg-slate-100 border-b border-slate-200">
+                                      {sec.table.headers.map((header, hIdx) => (
+                                        <th
+                                          key={hIdx}
+                                          className="px-4 md:px-5 py-3.5 font-extrabold text-slate-900 text-xs md:text-sm uppercase tracking-wider"
+                                        >
+                                          {header}
+                                        </th>
+                                      ))}
+                                    </tr>
+                                  </thead>
+                                  <tbody className="divide-y divide-slate-200 bg-white">
+                                    {sec.table.rows.map((row, rIdx) => (
+                                      <tr key={rIdx} className="hover:bg-slate-50/80 transition-colors">
+                                        {row.map((cell, cIdx) => (
+                                          <td
+                                            key={cIdx}
+                                            className={`px-4 md:px-5 py-3.5 align-top ${
+                                              cIdx === 0
+                                                ? "font-bold text-slate-900"
+                                                : cIdx === row.length - 1
+                                                ? "font-semibold text-teal-800 bg-teal-50/30"
+                                                : "text-slate-600"
+                                            }`}
+                                          >
+                                            {cell}
+                                          </td>
+                                        ))}
+                                      </tr>
                                     ))}
-                                  </tr>
-                                </thead>
-                                <tbody className="divide-y divide-slate-200 bg-white">
-                                  {sec.table.rows.map((row, rIdx) => (
-                                    <tr key={rIdx} className="hover:bg-slate-50/80 transition-colors">
-                                      {row.map((cell, cIdx) => (
-                                        <td
-                                          key={cIdx}
-                                          className={`px-4 md:px-5 py-3.5 align-top ${
+                                  </tbody>
+                                </table>
+                              </div>
+
+                              {/* Mobile Stacked Cards */}
+                              <div className="sm:hidden space-y-3">
+                                {sec.table.caption && (
+                                  <div className="px-4 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs uppercase tracking-wider">
+                                    {sec.table.caption}
+                                  </div>
+                                )}
+                                {sec.table.rows.map((row, rIdx) => (
+                                  <div
+                                    key={rIdx}
+                                    className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2"
+                                  >
+                                    {row.map((cell, cIdx) => (
+                                      <div key={cIdx}>
+                                        <span className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                                          {sec.table!.headers[cIdx]}
+                                        </span>
+                                        <span
+                                          className={`text-sm leading-snug block ${
                                             cIdx === 0
-                                              ? "font-bold text-slate-900"
+                                              ? "font-extrabold text-slate-900"
                                               : cIdx === row.length - 1
-                                              ? "font-semibold text-teal-800 bg-teal-50/30"
+                                              ? "font-semibold text-teal-800"
                                               : "text-slate-600"
                                           }`}
                                         >
                                           {cell}
-                                        </td>
-                                      ))}
-                                    </tr>
-                                  ))}
-                                </tbody>
-                              </table>
+                                        </span>
+                                      </div>
+                                    ))}
+                                  </div>
+                                ))}
+                              </div>
                             </div>
                           )}
                           {sec.bullets && (
