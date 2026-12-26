@@ -94,9 +94,9 @@ export const FEATURED_ARTICLES: FeaturedArticle[] = [
         },
         {
           id: "mission",
-          heading: "1. Our Mission: Combining Education with Chess",
+          heading: "1. Our Mission: Combining Education with Chess for the AI Era",
           paragraphs: [
-            "We view the 64 squares as an interactive classroom for life habits. Every lesson is designed around three educational goals:",
+            "At EC Chess, we believe in combining education with chess (棋藝結合教育) so children explore and grow in an encouraging environment. Through play and structured guidance, students build the four core skills needed in the AI era: critical thinking, creative thinking, communication skills, and problem-solving & collaboration—while developing three foundational habits:",
           ],
           bullets: [
             {
@@ -118,13 +118,55 @@ export const FEATURED_ARTICLES: FeaturedArticle[] = [
         },
         {
           id: "coaches",
-          heading: "2. Our Coaching Team & Credentials",
+          heading: "2. EC Chess 8 Teaching Advantages & Full-Time Coaching Team",
           paragraphs: [
-            "Playing strong chess and guiding young learners require different strengths. Rather than relying on casual hobbyists, EC Chess Academy brings together a multidisciplinary team of certified educators and active competitors—including FIDE National Instructors (NI), National Arbiters (NA, awarded by the national federation), active Hong Kong Division A Chinese Chess players, Dan-ranked Go instructors, experienced Hong Kong school-team coaches, and full-English international coaches.",
+            "Playing strong chess and guiding young learners require different strengths. EC Chess Academy brings together a full-time, internationally certified team with years of early childhood and youth teaching experience—including FIDE National Instructors (NI), National Arbiters (NA, awarded by the national federation), active Hong Kong Division A Chinese Chess players, Dan-ranked Go instructors, experienced Hong Kong school-team coaches, and full-English international coaches. Our academy holds weekly internal training and teaching seminars to maintain consistent quality and continuous follow-up.",
+          ],
+          bullets: [
+            {
+              label: "1. Gamified Philosophy — Play into Future Competitiveness",
+              detail:
+                "Uses gamified instruction to guide active thinking and turn board strategies into everyday problem-solving.",
+            },
+            {
+              label: "2. Focused Small Classes — Capped at 4–8 Students",
+              detail:
+                "Grouped by skill level with a strict 4–8 student cap per class so coaches can follow each child's pace closely.",
+            },
+            {
+              label: "3. Structured 4-Level Grading",
+              detail:
+                "Grouped by age and strength into Starter (啟蒙新秀), Mover (入門初班), Flyer (進階中班), and Achiever (競賽高班).",
+            },
+            {
+              label: "4. Clear Milestones & Tailored Plans",
+              detail:
+                "Every stage has clear learning goals, regular coach follow-up, and tailored study and tournament recommendations.",
+            },
+            {
+              label: "5. Full-Time Certified Coaches",
+              detail:
+                "Internationally certified full-time educators supported by weekly academy training and pedagogy seminars.",
+            },
+            {
+              label: "6. Dialogic Teaching, Exclusive Mini-Games & Review",
+              detail:
+                "Encourages students to voice their ideas, uses proprietary chess mini-games, and ends every lesson with practical game review.",
+            },
+            {
+              label: "7. Seamless Online Practice Platform",
+              detail:
+                "Dedicated online platform for post-class drills and practice games, with real-time coach tracking to adjust pacing.",
+            },
+            {
+              label: "8. Tournaments & Regular Parent Progress Reports",
+              detail:
+                "Regular in-house and open tournament opportunities paired with detailed parent feedback reports tracking every step of growth.",
+            },
           ],
           callout: {
-            title: "1:4 – 1:6 Small-Group Ratio",
-            body: "Keeping classes to 4–6 students per coach ensures every child receives real-time feedback on their thought process rather than getting lost in a crowd.",
+            title: "4–8 Students Small-Group Cap & Online Follow-Up",
+            body: "With a maximum of 4–8 students per class and real-time tracking on our online practice platform, coaches spot individual blind spots early and keep parents updated through regular progress reports.",
           },
         },
         {
@@ -135,9 +177,9 @@ export const FEATURED_ARTICLES: FeaturedArticle[] = [
           ],
           bullets: [
             {
-              label: "Part 1 — Interactive Concept & Demo Board Teaching",
+              label: "Part 1 — Interactive Concept & Exclusive Mini-Games",
               detail:
-                "Coaches introduce one clear theme (such as piece coordination, king safety, or a tactical pattern) through live Q&A rather than one-way lecturing.",
+                "Dialogic Q&A and proprietary chess mini-games encourage students to express their ideas and think actively rather than listening passively.",
             },
             {
               label: "Part 2 — Guided Tactical Worksheets & Calculation Drills",
@@ -246,7 +288,7 @@ export const FEATURED_ARTICLES: FeaturedArticle[] = [
               ],
               [
                 "How many students share one coach?",
-                "1:4 to 1:6 small groups for direct individual feedback.",
+                "Focused small classes capped at 4–8 students for direct individual feedback.",
               ],
               [
                 "What happens inside a lesson?",
@@ -367,37 +409,79 @@ export const FEATURED_ARTICLES: FeaturedArticle[] = [
         },
         {
           id: "mission",
-          heading: "一、我們的教育使命：棋藝結合教育",
+          heading: "一、教育理念：棋藝結合教育，培養 AI 時代的未來領袖",
           paragraphs: [
-            "我們把 64 格棋盤視為培養品格與思維的互動教室，每堂課均圍繞三大教育目標設計：",
+            "唔止係學捉棋，更係培養 AI 時代嘅未來領袖！喺 EC Chess，我哋深信「棋藝結合教育」，讓小朋友喺愉快嘅環境中探索與成長，從遊戲中掌握 AI 時代必備嘅 4 大核心技能：批判性思考、創意思維、溝通技巧、解難與協作能力，並圍繞三大核心培養目標設計每堂課：",
           ],
           bullets: [
             {
               label: "耐性專注（Strengthen Concentration）",
               detail:
-                "訓練孩子在落子前先停下來觀察全局，留意對手威脅，養成沉着思考的習慣。",
+                "以遊戲化教學引導小朋友主動思考，訓練落子前先觀察全局與對手威脅，養成沉着專注的習慣。",
             },
             {
               label: "抗逆能力（Empower Resilience）",
               detail:
-                "面對落後或失誤時不輕言放棄，透過對局覆盤把錯誤轉化為下次進步的線索，從容面對輸贏。",
+                "面對落後或失誤時不輕言放棄，透過每堂對局覆盤把錯誤轉化為下次進步的線索，從容面對輸贏。",
             },
             {
               label: "鍛鍊思維（Enable Diverse Thinking）",
               detail:
-                "學習從多角度思考問題，比較不同候選着法並預判對手反應，平衡進攻與防守。",
+                "培養多角度思考與批判性判斷，將棋盤上的策略思維轉化為日常生活中的解難能力。",
             },
           ],
         },
         {
           id: "coaches",
-          heading: "二、專業多元的教練團隊",
+          heading: "二、EC Chess 8 大教學優勢與全職專業團隊",
           paragraphs: [
-            "自己棋力高與懂得教導小童是兩回事，好的棋院需要兩者兼備。EC 卓思棋院匯聚了具備不同專長的導師團隊，包括國際棋聯國家級訓練員（FIDE National Instructor, NI）、國家級裁判（NA，由所屬棋會／總會頒授）、現役及前香港中國象棋甲組（香港本地最高組別聯賽）棋手、圍棋高段導師、多間香港中小學校隊教練，以及全英語外籍教練，確保不同年齡及語言需要的學生都能獲得適切指導。",
+            "我們的全職導師團隊均具備國際機構認證及多年幼兒教育經驗，包括國際棋聯國家級訓練員（FIDE National Instructor, NI）、國家級裁判（NA，由所屬棋會／總會頒授）、現役及前香港中國象棋甲組（香港本地最高組別聯賽）棋手、圍棋高段導師、多間香港中小學校隊教練，以及全英語外籍教練。學院每週舉行內部培訓及教學研討，確保教學質素與持續跟進。",
+          ],
+          bullets: [
+            {
+              label: "⚓️ 教育理念｜玩出未來競爭力",
+              detail:
+                "以遊戲化教學引導小朋友主動思考，將棋盤上的策略轉化為日常生活的解難能力。",
+            },
+            {
+              label: "🏆 專注小班｜每班上限 4–8 人",
+              detail:
+                "按程度分班，確保導師能夠照顧每位小朋友的學習節奏，課堂互動更緊密。",
+            },
+            {
+              label: "🏅 嚴謹分級｜因材施教",
+              detail:
+                "按棋力水平及年齡細分為「幼兒啟蒙班（Starter 啟蒙新秀）、入門初班（Mover）、進階中班（Flyer）、競賽高班（Achiever）」，學習效益最大化。",
+            },
+            {
+              label: "🎯 明確目標｜系統性進階",
+              detail:
+                "每個階段均設有清晰學習目標，導師定期跟進進度，度身訂造學習及比賽建議。",
+            },
+            {
+              label: "👨‍🏫 專業團隊｜國際認證全職導師",
+              detail:
+                "導師具國際認證及多年幼兒教育經驗，學院每週舉行培訓及研討；全職團隊確保教學質素與持續跟進。",
+            },
+            {
+              label: "💡 教學標準｜對話式互動與實戰覆盤",
+              detail:
+                "透過對話式教學鼓勵表達想法、獨家研發棋藝小遊戲刺激思考，並於每堂課安排清晰重點與實戰覆盤。",
+            },
+            {
+              label: "❇️ 線上配套｜課後無縫練習",
+              detail:
+                "設有專屬線上學習平台提供課後訓練及實戰機會，導師可實時追蹤練習情況，適時調整教學進度。",
+            },
+            {
+              label: "🏆 比賽與回饋｜實戰驗證，家長放心",
+              detail:
+                "定期舉辦院內及公開賽並推薦合適賽事累積實戰經驗，同時向家長提供定期學習報告與進步建議。",
+            },
           ],
           callout: {
-            title: "1:4 – 1:6 小班師生比例",
-            body: "每班控制於 4 至 6 名學生，讓教練能即時留意每位孩子的思考盲點，並按學習節奏調整練習。",
+            title: "每班上限 4–8 人｜線上無縫跟進與定期學習報告",
+            body: "小班上限 4–8 人配合專屬線上學習平台及定期家長學習報告，讓家長清晰掌握孩子的每一步成長。",
           },
         },
         {
@@ -408,9 +492,9 @@ export const FEATURED_ARTICLES: FeaturedArticle[] = [
           ],
           bullets: [
             {
-              label: "環節 1 — 互動主題講解",
+              label: "環節 1 — 對話式互動與獨家研發小遊戲",
               detail:
-                "教練透過示範棋盤及提問互動，講解當日核心概念（例如棋子協調、王的安全或戰術主題），而非單向灌輸。",
+                "透過對話式教學鼓勵小朋友表達想法、激發思維碰撞，並配合學院獨家研發的棋藝小遊戲刺激思考，愉快學習。",
             },
             {
               label: "環節 2 — 戰術習題與計算練習",
@@ -518,16 +602,16 @@ export const FEATURED_ARTICLES: FeaturedArticle[] = [
                 "棋藝結合教育：培養耐性專注、抗逆能力及多元思維。",
               ],
               [
-                "每班師生比例是多少？",
-                "維持 1:4 至 1:6 小班教學，確保每位學生獲得個別指導。",
+                "每班人數上限是多少？",
+                "專注小班，每班上限 4–8 人，確保導師照顧每位學生的學習節奏。",
               ],
               [
                 "課堂包含哪些活動？",
                 "四步教學法：互動講解、習題訓練、計時實戰及覆盤檢討。",
               ],
               [
-                "課堂採用什麼語言授課？",
-                "設廣東話／雙語課堂及外籍導師全英語班別。",
+                "課後練習與家長回饋如何安排？",
+                "設專屬線上學習平台實時追蹤練習，並定期向家長提供學習報告與進步建議。",
               ],
               [
                 "學員有哪些實戰比賽機會？",
